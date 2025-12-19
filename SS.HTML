@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elegant Options - حلول الذكاء الاصطناعي المتقدمة</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* إضافة مهمة للصور */
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* --- 1. Preloader (شاشة التحميل) --- */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a0a0a;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        
+        .loader-content {
+            width: 100px;
+            animation: pulse-loader 1.5s infinite ease-in-out;
+        }
+
+        @keyframes pulse-loader {
+            0% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 1; filter: drop-shadow(0 0 15px #00ffa3); }
+            100% { transform: scale(1); opacity: 0.5; }
+        }
+        
+        /* Animated Background */
+        .bg-animation {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+        }
+        .bg-animation::before {
+            content: ''; position: absolute; width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(0, 255, 163, 0.1) 0%, transparent 70%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+        
+        /* Header */
+        header {
+            position: fixed; top: 0; width: 100%; padding: 15px 5%;
+            background: rgba(10, 10, 10, 0.8); backdrop-filter: blur(15px);
+            z-index: 1000; border-bottom: 1px solid rgba(0, 255, 163, 0.05);
+            transition: all 0.3s;
+        }
+        header.scrolled {
+            padding: 10px 5%; background: rgba(10, 10, 10, 0.95);
+            box-shadow: 0 5px 30px rgba(0, 255, 163, 0.1);
+        }
+        
+        .nav-container {
+            display: flex; justify-content: space-between; align-items: center;
+            max-width: 1400px; margin: 0 auto; position: relative;
+        }
+        
+        /* --- Logo Styling (اللوجو الجديد) --- */
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 50px; /* حجم الصورة في الكمبيوتر */
+            height: auto;
+            filter: drop-shadow(0 0 5px rgba(0, 255, 163, 0.3));
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #00ffa3, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+            display: block; /* ظاهر افتراضياً (للكومبيوتر) */
+        }
+
+        .nav-menu { display: flex; gap: 40px; align-items: center; list-style: none; }
+        .nav-menu a {
+            color: #ffffff; text-decoration: none; font-weight: 600; font-size: 16px;
+            transition: all 0.3s; position: relative;
+        }
+        .nav-menu a::after {
+            content: ''; position: absolute; bottom: -5px; right: 0; width: 0; height: 2px;
+            background: linear-gradient(135deg, #00ffa3, #00d4ff); transition: width 0.3s;
+        }
+        .nav-menu a:hover { color: #00ffa3; }
+        .nav-menu a:hover::after { width: 100%; }
+        
+        .cta-button {
+            padding: 12px 30px; background: linear-gradient(135deg, #00ffa3, #00d4ff);
+            border: none; border-radius: 30px; color: #0a0a0a; font-weight: 700; font-size: 16px;
+            cursor: pointer; transition: all 0.3s; box-shadow: 0 5px 20px rgba(0, 255, 163, 0.3);
+        }
+        .cta-button:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0, 255, 163, 0.5); }
+        
+        .current-section { display: none; }
+
+        .mobile-menu-toggle {
+            display: none; flex-direction: column; gap: 6px; cursor: pointer; padding: 10px; z-index: 1002;
+        }
+        .mobile-menu-toggle span {
+            width: 30px; height: 3px; background: #00ffa3; border-radius: 3px; transition: all 0.3s;
+        }
+        .mobile-menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(8px, 8px); }
+        .mobile-menu-toggle.active span:nth-child(2) { opacity: 0; }
+        .mobile-menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(8px, -8px); }
+        
+        /* Hero */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            padding: 100px 5% 50px; position: relative;
+        }
+        .hero-content { max-width: 1400px; width: 100%; text-align: center; animation: fadeInUp 1s ease-out; }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero h1 {
+            font-size: 72px; font-weight: 900; margin-bottom: 30px; line-height: 1.2;
+            background: linear-gradient(135deg, #ffffff, #00ffa3);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+        .hero p {
+            font-size: 24px; color: #b0b0b0; margin-bottom: 50px; max-width: 800px;
+            margin-left: auto; margin-right: auto; animation: fadeInUp 1s ease-out 0.4s both;
+        }
+        .hero-buttons {
+            display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+        .primary-btn {
+            padding: 18px 45px; background: linear-gradient(135deg, #00ffa3, #00d4ff);
+            border: none; border-radius: 50px; color: #0a0a0a; font-weight: 700; font-size: 18px;
+            cursor: pointer; transition: all 0.3s; box-shadow: 0 10px 40px rgba(0, 255, 163, 0.4);
+        }
+        .primary-btn:hover { transform: translateY(-5px); box-shadow: 0 15px 50px rgba(0, 255, 163, 0.6); }
+        .secondary-btn {
+            padding: 18px 45px; background: transparent; border: 2px solid #00ffa3;
+            border-radius: 50px; color: #00ffa3; font-weight: 700; font-size: 18px;
+            cursor: pointer; transition: all 0.3s;
+        }
+        .secondary-btn:hover { background: rgba(0, 255, 163, 0.1); transform: translateY(-5px); }
+        
+        /* Stats */
+        .stats { padding: 80px 5%; background: rgba(0, 255, 163, 0.05); backdrop-filter: blur(10px); }
+        .stats-container {
+            max-width: 1400px; margin: 0 auto; display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px;
+        }
+        .stat-item {
+            text-align: center; padding: 30px; background: rgba(255, 255, 255, 0.02);
+            border-radius: 20px; border: 1px solid rgba(0, 255, 163, 0.1); transition: all 0.3s;
+        }
+        .stat-item:hover {
+            transform: translateY(-10px); background: rgba(0, 255, 163, 0.05);
+            border-color: rgba(0, 255, 163, 0.3); box-shadow: 0 10px 30px rgba(0, 255, 163, 0.1);
+        }
+        .stat-number {
+            font-size: 48px; font-weight: 900; background: linear-gradient(135deg, #00ffa3, #00d4ff);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px;
+        }
+        .stat-label { font-size: 18px; color: #b0b0b0; }
+        
+        /* Services */
+        .services { padding: 100px 5%; }
+        .section-title {
+            text-align: center; font-size: 56px; font-weight: 900; margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff, #00ffa3);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .section-subtitle {
+            text-align: center; font-size: 20px; color: #b0b0b0; margin-bottom: 80px;
+            max-width: 700px; margin-left: auto; margin-right: auto;
+        }
+        .services-grid {
+            max-width: 1400px; margin: 0 auto; display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px;
+        }
+        .service-card {
+            background: linear-gradient(135deg, rgba(0, 255, 163, 0.05), rgba(0, 212, 255, 0.05));
+            border-radius: 30px; padding: 50px; border: 1px solid rgba(0, 255, 163, 0.2);
+            transition: all 0.4s; position: relative; overflow: hidden;
+        }
+        .service-card:hover {
+            transform: translateY(-15px); border-color: rgba(0, 255, 163, 0.5);
+            box-shadow: 0 20px 60px rgba(0, 255, 163, 0.3);
+        }
+        /* SVG Icons in Cards */
+        .icon-svg {
+            width: 56px; height: 56px; stroke: #00ffa3; stroke-width: 1.5; fill: none;
+            margin-bottom: 20px; filter: drop-shadow(0 0 8px rgba(0, 255, 163, 0.3)); transition: all 0.3s ease;
+        }
+        .service-card:hover .icon-svg, .stat-item:hover .icon-svg {
+            transform: scale(1.1); filter: drop-shadow(0 0 12px rgba(0, 255, 163, 0.6)); stroke: #fff;
+        }
+
+        .service-title { font-size: 28px; font-weight: 700; margin-bottom: 15px; color: #00ffa3; position: relative; z-index: 1; }
+        .service-desc { font-size: 16px; color: #b0b0b0; line-height: 1.8; margin-bottom: 25px; position: relative; z-index: 1; }
+        .service-features { list-style: none; position: relative; z-index: 1; }
+        .service-features li { padding: 10px 0; color: #d0d0d0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); font-size: 15px; }
+        .service-features li:before { content: "✓"; color: #00ffa3; font-weight: bold; margin-left: 10px; }
+        
+        /* Pricing */
+        .pricing { padding: 100px 5%; background: rgba(0, 255, 163, 0.02); }
+        .pricing-grid {
+            max-width: 1400px; margin: 0 auto; display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px;
+        }
+        .pricing-card {
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.8), rgba(26, 26, 46, 0.8));
+            border-radius: 30px; padding: 50px; border: 2px solid rgba(0, 255, 163, 0.1);
+            transition: all 0.4s; text-align: center;
+        }
+        .pricing-card.featured {
+            border-color: #00ffa3; transform: scale(1.05);
+            box-shadow: 0 20px 60px rgba(0, 255, 163, 0.3);
+        }
+        .pricing-card:hover {
+            transform: translateY(-15px) scale(1.02); border-color: #00ffa3;
+            box-shadow: 0 15px 40px rgba(0, 255, 163, 0.2);
+        }
+        .plan-name { font-size: 24px; font-weight: 700; margin-bottom: 20px; color: #00ffa3; }
+        .plan-price {
+            font-size: 56px; font-weight: 900; margin-bottom: 10px;
+            background: linear-gradient(135deg, #00ffa3, #00d4ff);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .plan-period { font-size: 16px; color: #b0b0b0; margin-bottom: 30px; }
+        .plan-features { list-style: none; margin-bottom: 40px; text-align: right; }
+        .plan-features li { padding: 15px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); color: #d0d0d0; }
+        .plan-features li:before { content: "✓"; color: #00ffa3; font-weight: bold; margin-left: 10px; }
+        .plan-button {
+            width: 100%; padding: 18px; background: linear-gradient(135deg, #00ffa3, #00d4ff);
+            border: none; border-radius: 50px; color: #0a0a0a; font-weight: 700; font-size: 18px;
+            cursor: pointer; transition: all 0.3s;
+        }
+        .plan-button:hover { transform: translateY(-3px); box-shadow: 0 10px 40px rgba(0, 255, 163, 0.5); }
+        
+        /* CTA */
+        .cta-section {
+            padding: 120px 5%; background: linear-gradient(135deg, rgba(0, 255, 163, 0.1), rgba(0, 212, 255, 0.1));
+            text-align: center;
+        }
+        .cta-section h2 {
+            font-size: 48px; font-weight: 900; margin-bottom: 30px;
+            background: linear-gradient(135deg, #ffffff, #00ffa3);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .cta-section p { font-size: 22px; color: #b0b0b0; margin-bottom: 50px; max-width: 700px; margin-left: auto; margin-right: auto; }
+        
+        /* Footer */
+        footer {
+            padding: 80px 5% 30px; background: linear-gradient(135deg, #0a0a0a 0%, #16213e 100%);
+            border-top: 1px solid rgba(0, 255, 163, 0.2);
+        }
+        .footer-content { max-width: 1400px; margin: 0 auto; }
+        .footer-main {
+            display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px;
+            margin-bottom: 60px; padding-bottom: 40px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .footer-about { max-width: 400px; }
+        
+        .footer-logo-area {
+            display: flex; align-items: center; gap: 10px; margin-bottom: 20px;
+        }
+        .footer-logo-img { width: 40px; }
+        .footer-logo-text {
+            font-size: 28px; font-weight: 900; background: linear-gradient(135deg, #00ffa3, #00d4ff);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .footer-text { color: #b0b0b0; line-height: 1.8; margin-bottom: 25px; }
+        
+        /* --- Social Icons Styling (تنسيق الأيقونات الجديد) --- */
+        .social-links { display: flex; gap: 15px; }
+        
+        .social-link {
+            width: 45px; 
+            height: 45px; 
+            border-radius: 50%; /* دائرة كاملة */
+            background: transparent; /* خلفية شفافة */
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            color: #00ffa3; 
+            text-decoration: none; 
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 255, 163, 0.4); /* حدود نيون */
+        }
+        
+        .social-link svg {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .social-link:hover {
+            background: #00ffa3; /* تعبئة عند الهوفر */
+            color: #0a0a0a; /* لون الأيقونة يصبح داكن */
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px rgba(0, 255, 163, 0.4);
+        }
+
+        .footer-section h3 { font-size: 20px; font-weight: 700; color: #00ffa3; margin-bottom: 25px; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 15px; }
+        .footer-links a { color: #b0b0b0; text-decoration: none; transition: all 0.3s; display: inline-block; }
+        .footer-links a:hover { color: #00ffa3; transform: translateX(-5px); }
+        .contact-info li { margin-bottom: 15px; color: #b0b0b0; display: flex; align-items: center; gap: 10px; }
+        .contact-info li::before { content: "→"; color: #00ffa3; font-weight: bold; }
+        .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 30px; }
+        .copyright { color: #666; font-size: 14px; }
+        .footer-bottom-links { display: flex; gap: 30px; list-style: none; }
+        .footer-bottom-links a { color: #b0b0b0; text-decoration: none; font-size: 14px; transition: color 0.3s; }
+        .footer-bottom-links a:hover { color: #00ffa3; }
+
+        /* Floating Buttons */
+        .scroll-to-top {
+            position: fixed; bottom: 30px; left: 30px; width: 50px; height: 50px;
+            background: linear-gradient(135deg, #00ffa3, #00d4ff); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; cursor: pointer;
+            opacity: 0; visibility: hidden; transition: all 0.3s; z-index: 999;
+            box-shadow: 0 5px 20px rgba(0, 255, 163, 0.4);
+        }
+        .scroll-to-top.visible { opacity: 1; visibility: visible; }
+        .scroll-to-top::before { content: "↑"; font-size: 24px; color: #0a0a0a; font-weight: bold; }
+        .scroll-to-top:hover { transform: translateY(-5px); box-shadow: 0 8px 30px rgba(0, 255, 163, 0.6); }
+
+        .whatsapp-float {
+            position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px;
+            background: linear-gradient(135deg, #00ffa3, #00d4ff); color: #0a0a0a;
+            border-radius: 50px; text-align: center; font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0, 255, 163, 0.4); z-index: 1000;
+            display: flex; align-items: center; justify-content: center;
+            text-decoration: none; transition: all 0.3s ease; animation: wa-pulse 2s infinite;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); }
+        @keyframes wa-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 255, 163, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(0, 255, 163, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 255, 163, 0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header { padding: 15px 5%; }
+            .nav-container { height: 40px; }
+
+            /* --- تعديل اللوجو للموبايل --- */
+            .logo-text { display: none; } /* إخفاء النص في الموبايل */
+            .logo-img { width: 45px; } /* تعديل حجم الصورة */
+
+            .hero h1 { font-size: 42px; }
+            .hero p { font-size: 18px; }
+            .section-title { font-size: 36px; }
+            
+            .services-grid, .pricing-grid { grid-template-columns: 1fr; }
+            .pricing-card.featured { transform: scale(1); }
+            
+            .nav-menu {
+                position: fixed; top: 0; right: -100%; width: 100%; height: 100vh;
+                background: rgba(10, 10, 10, 0.98); backdrop-filter: blur(25px);
+                -webkit-backdrop-filter: blur(25px); flex-direction: column;
+                justify-content: center; align-items: center; padding: 40px; gap: 30px;
+                transition: right 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+                border-left: 1px solid rgba(0, 255, 163, 0.1); z-index: 1000;
+            }
+            .nav-menu.active { right: 0; }
+            .nav-menu a { font-size: 20px; padding: 10px; text-align: center; width: 100%; border-bottom: 1px solid rgba(255,255,255,0.05); }
+            
+            .mobile-menu-toggle { display: flex; }
+            .cta-button { display: none; }
+            
+            .footer-main { grid-template-columns: 1fr; gap: 40px; }
+            .footer-bottom { flex-direction: column; gap: 20px; text-align: center; }
+            .footer-bottom-links { flex-direction: column; gap: 15px; }
+
+            .current-section { 
+                display: block; position: absolute; left: 50%; top: 50%;
+                transform: translate(-50%, -50%); margin: 0; width: max-content;
+                z-index: 1001; background: rgba(0, 255, 163, 0.08);
+                border: 1px solid rgba(0, 255, 163, 0.2); padding: 5px 20px;
+                border-radius: 20px; font-size: 13px; letter-spacing: 0.5px;
+                font-weight: 700; color: #00ffa3; box-shadow: 0 0 15px rgba(0, 255, 163, 0.1);
+                transition: opacity 0.3s ease;
+            }
+
+            .whatsapp-float { width: 50px; height: 50px; bottom: 20px; right: 20px; font-size: 24px; }
+            .scroll-to-top { bottom: 20px; left: 20px; width: 45px; height: 45px; }
+        }
+        /* --- تنسيقات قسم التكامل الشامل --- */
+.integration-box {
+    margin-top: 80px; 
+    padding: 60px; 
+    background: linear-gradient(135deg, rgba(0, 255, 163, 0.1), rgba(0, 212, 255, 0.1)); 
+    border-radius: 30px; 
+    border: 1px solid rgba(0, 255, 163, 0.3); 
+    text-align: center;
+}
+
+.integration-steps {
+    display: flex; 
+    justify-content: center; 
+    gap: 30px; 
+    align-items: center;
+    margin-top: 40px;
+}
+
+.step-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.step-icon-circle {
+    width: 90px; 
+    height: 90px; 
+    border-radius: 50%; 
+    background: rgba(0, 255, 163, 0.05); 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    border: 2px solid #00ffa3;
+    transition: all 0.3s ease;
+}
+
+.step-item:hover .step-icon-circle {
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px rgba(0, 255, 163, 0.3);
+    background: rgba(0, 255, 163, 0.1);
+}
+
+.step-label {
+    color: #00ffa3; 
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.step-arrow {
+    color: #00ffa3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+/* --- هنا التعديل المهم للموبايل --- */
+@media (max-width: 768px) {
+    .integration-box {
+        padding: 40px 20px;
+        margin-top: 50px;
+    }
+
+    .integration-steps {
+        flex-direction: column; /* يخليهم تحت بعض */
+        gap: 20px;
+    }
+
+    .step-arrow svg {
+        transform: rotate(90deg); /* يلف السهم لتحت */
+    }
+}
+    </style>
+</head>
+<body>
+    
+    <div class="preloader">
+        <div class="loader-content">
+            <img src="logo.png" alt="Loading Logo">
+        </div>
+    </div>
+
+    <div class="bg-animation"></div>
+    
+    <header id="header">
+        <div class="nav-container">
+            <a href="#" class="logo-area">
+                <img src="logo.png" class="logo-img" alt="Logo">
+                <span class="logo-text">ELEGANT OPTIONS</span>
+            </a>
+            
+            <div class="current-section" id="currentSection">الرئيسية</div>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" onclick="closeMenu()">الرئيسية</a></li>
+                <li><a href="#services" onclick="closeMenu()">الخدمات</a></li>
+                <li><a href="#pricing" onclick="closeMenu()">الباقات</a></li>
+                <li><a href="#features" onclick="closeMenu()">المميزات</a></li>
+                <li><a href="#about" onclick="closeMenu()">من نحن</a></li>
+                <li><a href="#contact" onclick="closeMenu()">تواصل معنا</a></li>
+            </ul>
+            <button class="cta-button" onclick="scrollToSection('contact')">ابدأ الآن</button>
+            <div class="mobile-menu-toggle" id="mobileToggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+    
+    <div class="scroll-to-top" id="scrollToTop" onclick="scrollToTop()"></div>
+    <a href="https://wa.me/96550000000" class="whatsapp-float" target="_blank">
+        <svg style="width: 30px; height: 30px; stroke: currentColor; fill: none; stroke-width: 2;" viewBox="0 0 24 24">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+        </svg>
+    </a>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>حلول الذكاء الاصطناعي<br>لمضاعفة مبيعاتك</h1>
+            <p>منظومة متكاملة من الحلول التقنية المتقدمة تمكّن شركتك من زيادة الكفاءة التشغيلية وتعزيز الحضور الرقمي</p>
+            <div class="hero-buttons">
+                <button class="primary-btn" onclick="scrollToSection('pricing')">اطلع على الباقات</button>
+                <button class="secondary-btn" onclick="scrollToSection('services')">تعرّف على الخدمات</button>
+            </div>
+        </div>
+    </section>
+    
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-number">+85%</div>
+                <div class="stat-label">معدل فتح الرسائل</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">60%</div>
+                <div class="stat-label">تخفيض التكاليف</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">خدمة العملاء</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">أتمتة كاملة</div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="services" id="services">
+        <h2 class="section-title">خدماتنا المتميزة</h2>
+        <p class="section-subtitle">حلول متكاملة تجمع بين الذكاء الاصطناعي والأتمتة لتحقيق نتائج استثنائية</p>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                <h3 class="service-title">واتساب بزنس API</h3>
+                <p class="service-desc">النظام الرسمي للشركات الذي يمكّنك من التواصل المباشر مع العملاء بطريقة آمنة ومعتمدة</p>
+                <ul class="service-features">
+                    <li>حملات تسويقية بمعدل فتح يتجاوز 85%</li>
+                    <li>تخصيص الرسائل حسب سلوك العميل</li>
+                    <li>أتمتة كاملة للحملات</li>
+                    <li>تخفيض التكاليف بنسبة 60%</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="5" r="2"></circle><path d="M12 7v4"></path><line x1="8" y1="16" x2="8" y2="16"></line><line x1="16" y1="16" x2="16" y2="16"></line></svg>
+                <h3 class="service-title">وكيل الذكاء الاصطناعي</h3>
+                <p class="service-desc">موظف ذكي يعمل 24/7 قادر على الرد على آلاف العملاء في اللحظة نفسها</p>
+                <ul class="service-features">
+                    <li>ردود فورية ذكية على مدار الساعة</li>
+                    <li>فهم عميق للأسئلة والسياق</li>
+                    <li>تحويل تلقائي للفريق البشري عند الحاجة</li>
+                    <li>دعم لغات متعددة</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                <h3 class="service-title">نظام التقييمات الذكي</h3>
+                <p class="service-desc">حل ذكي لزيادة التقييمات الإيجابية وتحسين سمعتك الرقمية</p>
+                <ul class="service-features">
+                    <li>إرسال طلبات تقييم تلقائية</li>
+                    <li>رد ذكي على التقييمات بالـ AI</li>
+                    <li>لوحة تحكم مركزية</li>
+                    <li>تحسين ظهورك على Google</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                <h3 class="service-title">الموقع الإلكتروني الذكي</h3>
+                <p class="service-desc">دمج موقعك مع الذكاء الاصطناعي لتحويله إلى منصة بيع مؤتمتة بالكامل</p>
+                <ul class="service-features">
+                    <li>شات AI متقدم داخل الموقع</li>
+                    <li>نظام حجز مواعيد متصل</li>
+                    <li>صفحات هبوط عالية التحويل</li>
+                    <li>تكامل شامل مع جميع الأنظمة</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <section class="pricing" id="pricing">
+        <h2 class="section-title">باقات مصممة لنجاحك</h2>
+        <p class="section-subtitle">اختر الباقة المناسبة لاحتياجات عملك وابدأ رحلة التحول الرقمي</p>
+        
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <div class="plan-name">الباقة الأساسية</div>
+                <div class="plan-price">49 د.ك</div>
+                <div class="plan-period">شهرياً</div>
+                <ul class="plan-features">
+                    <li>واتساب API أساسية</li>
+                    <li>إدارة CRM</li>
+                    <li>حملات تسويقية</li>
+                    <li>صندوق موحد للعملاء</li>
+                    <li>1000 رسالة مجانية</li>
+                </ul>
+                <button class="plan-button" onclick="scrollToSection('contact')">ابدأ الآن</button>
+            </div>
+            
+            <div class="pricing-card featured">
+                <div class="plan-name">الباقة الاحترافية</div>
+                <div class="plan-price">90 د.ك</div>
+                <div class="plan-period">شهرياً</div>
+                <ul class="plan-features">
+                    <li>جميع خدمات الباقة الأساسية</li>
+                    <li>وكيل ذكاء اصطناعي AI Agent</li>
+                    <li>أتمتة تسويق متقدمة</li>
+                    <li>نظام التقييمات الذكي</li>
+                    <li>2000 رسالة تسويقية</li>
+                </ul>
+                <button class="plan-button" onclick="scrollToSection('contact')">الأكثر طلباً</button>
+            </div>
+            
+            <div class="pricing-card">
+                <div class="plan-name">الباقة المتقدمة</div>
+                <div class="plan-price">120 د.ك</div>
+                <div class="plan-period">شهرياً</div>
+                <ul class="plan-features">
+                    <li>جميع خدمات الباقة الاحترافية</li>
+                    <li>AI Agent لحجز المواعيد</li>
+                    <li>نظام حجوزات كامل</li>
+                    <li>دمج بالموقع الإلكتروني</li>
+                    <li>3000 رسالة تسويقية</li>
+                </ul>
+                <button class="plan-button" onclick="scrollToSection('contact')">ابدأ الآن</button>
+            </div>
+        </div>
+    </section>
+    
+    <section class="cta-section" id="contact">
+        <h2>جاهز لتحويل عملك؟</h2>
+        <p>انضم إلى مئات الشركات التي ضاعفت مبيعاتها باستخدام حلولنا الذكية</p>
+        <button class="primary-btn" onclick="window.open('https://wa.me/96550000000', '_blank')">تواصل معنا الآن</button>
+    </section>
+    
+    <section class="features-section" id="features" style="padding: 100px 5%; background: linear-gradient(135deg, rgba(10, 10, 10, 0.9), rgba(22, 33, 62, 0.9));">
+        <div style="max-width: 1400px; margin: 0 auto;">
+            <h2 class="section-title">لماذا Elegant Options؟</h2>
+            <p class="section-subtitle">نساعد الشركات على تحقيق نمو استثنائي من خلال حلول تقنية متقدمة</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 60px;">
+                <div style="padding: 40px; background: rgba(0, 255, 163, 0.05); border-radius: 20px; border: 1px solid rgba(0, 255, 163, 0.2); transition: all 0.3s;" class="stat-item">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                    <h3 style="color: #00ffa3; font-size: 22px; margin-bottom: 15px; font-weight: 700;">رفع المبيعات</h3>
+                    <p style="color: #b0b0b0; line-height: 1.8;">أدوات ذكية تزيد التحويلات وتستهدف العملاء بدقة عالية</p>
+                </div>
+                
+                <div style="padding: 40px; background: rgba(0, 255, 163, 0.05); border-radius: 20px; border: 1px solid rgba(0, 255, 163, 0.2); transition: all 0.3s;" class="stat-item">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    <h3 style="color: #00ffa3; font-size: 22px; margin-bottom: 15px; font-weight: 700;">خدمة فورية</h3>
+                    <p style="color: #b0b0b0; line-height: 1.8;">أنظمة ردود فورية وذكاء اصطناعي يفهم احتياجات العميل</p>
+                </div>
+                
+                <div style="padding: 40px; background: rgba(0, 255, 163, 0.05); border-radius: 20px; border: 1px solid rgba(0, 255, 163, 0.2); transition: all 0.3s;" class="stat-item">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    <h3 style="color: #00ffa3; font-size: 22px; margin-bottom: 15px; font-weight: 700;">أتمتة ذكية</h3>
+                    <p style="color: #b0b0b0; line-height: 1.8;">تقليل الوقت والجهد والتدخل البشري في العمليات</p>
+                </div>
+                
+                <div style="padding: 40px; background: rgba(0, 255, 163, 0.05); border-radius: 20px; border: 1px solid rgba(0, 255, 163, 0.2); transition: all 0.3s;" class="stat-item">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                    <h3 style="color: #00ffa3; font-size: 22px; margin-bottom: 15px; font-weight: 700;">توفير التكاليف</h3>
+                    <p style="color: #b0b0b0; line-height: 1.8;">تقليل التكاليف التشغيلية بنسبة تصل إلى 60%</p>
+                </div>
+                
+                <div style="padding: 40px; background: rgba(0, 255, 163, 0.05); border-radius: 20px; border: 1px solid rgba(0, 255, 163, 0.2); transition: all 0.3s;" class="stat-item">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+                    <h3 style="color: #00ffa3; font-size: 22px; margin-bottom: 15px; font-weight: 700;">دقة عالية</h3>
+                    <p style="color: #b0b0b0; line-height: 1.8;">استهداف دقيق للعملاء وتحليلات متقدمة للأداء</p>
+                </div>
+                
+                <div style="padding: 40px; background: rgba(0, 255, 163, 0.05); border-radius: 20px; border: 1px solid rgba(0, 255, 163, 0.2); transition: all 0.3s;" class="stat-item">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+                    <h3 style="color: #00ffa3; font-size: 22px; margin-bottom: 15px; font-weight: 700;">سمعة رقمية</h3>
+                    <p style="color: #b0b0b0; line-height: 1.8;">بناء سمعة قوية عبر إدارة التقييمات ورفع نقاط الظهور</p>
+                </div>
+            </div>
+            
+            <div class="integration-box">
+    <h3 style="font-size: 36px; font-weight: 900; margin-bottom: 30px; background: linear-gradient(135deg, #ffffff, #00ffa3); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">التكامل الشامل</h3>
+    <p style="font-size: 20px; color: #b0b0b0; margin-bottom: 40px; max-width: 900px; margin-left: auto; margin-right: auto;">جميع أنظمتنا تعمل بتكامل تام مع بعضها لتوفير تجربة سلسة وموحدة لك ولعملائك</p>
+    
+    <div class="integration-steps">
+        <div class="step-item">
+            <div class="step-icon-circle">
+                <svg style="width: 40px; height: 40px; stroke: #00ffa3; fill: none; stroke-width: 1.5;" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+            </div>
+            <p class="step-label">واتساب</p>
+        </div>
+        
+        <div class="step-arrow">
+            <svg style="width: 32px; height: 32px; stroke: currentColor; fill: none; stroke-width: 2;" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </div>
+
+        <div class="step-item">
+            <div class="step-icon-circle">
+                <svg style="width: 40px; height: 40px; stroke: #00ffa3; fill: none; stroke-width: 1.5;" viewBox="0 0 24 24"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V11a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9.73A2 2 0 0 1 24 8a2 2 0 1 1-2 2c0-.74.4-1.39 1-1.73V11a4 4 0 0 1-4 4h-6a4 4 0 0 1-4-4V5.73A2 2 0 0 1 12 2z"></path><path d="M22 17a2 2 0 1 1-2 2c0-.74.4-1.39 1-1.73V14a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v3.27A2 2 0 0 1 8 19a2 2 0 1 1-2-2c0 .74-.4 1.39-1 1.73V14a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v3.27A2 2 0 0 1 22 17z"></path><path d="M4 8a2 2 0 1 1-2-2c0 .74.4 1.39 1 1.73V11a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V7.73A2 2 0 0 1 8 6a2 2 0 1 1-2 2z"></path></svg>
+            </div>
+            <p class="step-label">الذكاء الاصطناعي</p>
+        </div>
+
+        <div class="step-arrow">
+            <svg style="width: 32px; height: 32px; stroke: currentColor; fill: none; stroke-width: 2;" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </div>
+
+        <div class="step-item">
+            <div class="step-icon-circle">
+                <svg style="width: 40px; height: 40px; stroke: #00ffa3; fill: none; stroke-width: 1.5;" viewBox="0 0 24 24"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+            </div>
+            <p class="step-label">CRM</p>
+        </div>
+
+        <div class="step-arrow">
+            <svg style="width: 32px; height: 32px; stroke: currentColor; fill: none; stroke-width: 2;" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </div>
+
+        <div class="step-item">
+            <div class="step-icon-circle">
+                <svg style="width: 40px; height: 40px; stroke: #00ffa3; fill: none; stroke-width: 1.5;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            </div>
+            <p class="step-label">موقعك</p>
+        </div>
+    </div>
+</div>
+                <div style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-top: 40px; align-items: center;">
+                    <div style="text-align: center;">
+                        <div style="width: 80px; height: 80px; border-radius: 50%; background: rgba(0, 255, 163, 0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; border: 2px solid #00ffa3;">
+                            <svg style="width: 36px; height: 36px; stroke: #00ffa3; fill: none; stroke-width: 1.5;" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                        </div>
+                        <p style="color: #00ffa3; font-weight: 700;">واتساب</p>
+                    </div>
+                    
+                    <div style="color: #00ffa3;">
+                        <svg style="width: 32px; height: 32px; stroke: currentColor; fill: none; stroke-width: 2;" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </div>
+
+                    <div style="text-align: center;">
+                        <div style="width: 80px; height: 80px; border-radius: 50%; background: rgba(0, 255, 163, 0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; border: 2px solid #00ffa3;">
+                            <svg style="width: 36px; height: 36px; stroke: #00ffa3; fill: none; stroke-width: 1.5;" viewBox="0 0 24 24"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V11a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9.73A2 2 0 0 1 24 8a2 2 0 1 1-2 2c0-.74.4-1.39 1-1.73V11a4 4 0 0 1-4 4h-6a4 4 0 0 1-4-4V5.73A2 2 0 0 1 12 2z"></path><path d="M22 17a2 2 0 1 1-2 2c0-.74.4-1.39 1-1.73V14a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v3.27A2 2 0 0 1 8 19a2 2 0 1 1-2-2c0 .74-.4 1.39-1 1.73V14a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v3.27A2 2 0 0 1 22 17z"></path><path d="M4 8a2 2 0 1 1-2-2c0 .74.4 1.39 1 1.73V11a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V7.73A2 2 0 0 1 8 6a2 2 0 1 1-2 2z"></path></svg>
+                        </div>
+                        <p style="color: #00ffa3; font-weight: 700;">الذكاء الاصطناعي</p>
+                    </div>
+
+                    <div style="color: #00ffa3;">
+                        <svg style="width: 32px; height: 32px; stroke: currentColor; fill: none; stroke-width: 2;" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </div>
+
+                    <div style="text-align: center;">
+                        <div style="width: 80px; height: 80px; border-radius: 50%; background: rgba(0, 255, 163, 0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; border: 2px solid #00ffa3;">
+                            <svg style="width: 36px; height: 36px; stroke: #00ffa3; fill: none; stroke-width: 1.5;" viewBox="0 0 24 24"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+                        </div>
+                        <p style="color: #00ffa3; font-weight: 700;">CRM</p>
+                    </div>
+
+                    <div style="color: #00ffa3;">
+                        <svg style="width: 32px; height: 32px; stroke: currentColor; fill: none; stroke-width: 2;" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </div>
+
+                    <div style="text-align: center;">
+                        <div style="width: 80px; height: 80px; border-radius: 50%; background: rgba(0, 255, 163, 0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; border: 2px solid #00ffa3;">
+                            <svg style="width: 36px; height: 36px; stroke: #00ffa3; fill: none; stroke-width: 1.5;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                        </div>
+                        <p style="color: #00ffa3; font-weight: 700;">موقعك</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="about-section" id="about" style="padding: 100px 5%; background: rgba(0, 255, 163, 0.02);">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title">من نحن</h2>
+            <p class="section-subtitle">Elegant Options ليست مجرد شركة تسويق، بل منظومة متكاملة من حلول الذكاء الاصطناعي والاتصالات المتقدمة</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; margin-top: 60px;">
+                <div style="padding: 50px; background: rgba(0, 255, 163, 0.05); border-radius: 20px; border: 1px solid rgba(0, 255, 163, 0.2); text-align: center; transition: all 0.3s;" class="stat-item">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    <h3 style="color: #00ffa3; font-size: 26px; margin-bottom: 20px; font-weight: 700;">رؤيتنا</h3>
+                    <p style="color: #b0b0b0; line-height: 1.8; font-size: 17px;">تمكين الشركات من تحقيق نمو أسرع ونتائج أكثر استدامة من خلال التكنولوجيا الذكية والحلول المبتكرة التي تواكب تطورات السوق</p>
+                </div>
+                <div style="padding: 50px; background: rgba(0, 255, 163, 0.05); border-radius: 20px; border: 1px solid rgba(0, 255, 163, 0.2); text-align: center; transition: all 0.3s;" class="stat-item">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg>
+                    <h3 style="color: #00ffa3; font-size: 26px; margin-bottom: 20px; font-weight: 700;">مهمتنا</h3>
+                    <p style="color: #b0b0b0; line-height: 1.8; font-size: 17px;">توفير حلول متكاملة تعتمد على الذكاء الاصطناعي لتحسين جودة التواصل مع العملاء ورفع الكفاءة التشغيلية للشركات</p>
+                </div>
+                <div style="padding: 50px; background: rgba(0, 255, 163, 0.05); border-radius: 20px; border: 1px solid rgba(0, 255, 163, 0.2); text-align: center; transition: all 0.3s;" class="stat-item">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9z"></path></svg>
+                    <h3 style="color: #00ffa3; font-size: 26px; margin-bottom: 20px; font-weight: 700;">قيمنا</h3>
+                    <p style="color: #b0b0b0; line-height: 1.8; font-size: 17px;">الابتكار المستمر، الجودة العالية، والاحترافية في كل ما نقدمه لعملائنا مع الالتزام بأعلى معايير الخدمة</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 80px; text-align: center;">
+                <h3 style="font-size: 32px; font-weight: 900; margin-bottom: 40px; color: #00ffa3;">ما يميزنا</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;">
+                    <div style="padding: 30px; background: linear-gradient(135deg, rgba(0, 255, 163, 0.05), rgba(0, 212, 255, 0.05)); border-radius: 15px; border: 1px solid rgba(0, 255, 163, 0.2);">
+                        <h4 style="color: #ffffff; font-size: 20px; margin-bottom: 10px;">✓ خبرة متخصصة</h4>
+                        <p style="color: #b0b0b0; font-size: 15px;">فريق محترف متخصص في الذكاء الاصطناعي والتسويق الرقمي</p>
+                    </div>
+                    <div style="padding: 30px; background: linear-gradient(135deg, rgba(0, 255, 163, 0.05), rgba(0, 212, 255, 0.05)); border-radius: 15px; border: 1px solid rgba(0, 255, 163, 0.2);">
+                        <h4 style="color: #ffffff; font-size: 20px; margin-bottom: 10px;">✓ دعم مستمر</h4>
+                        <p style="color: #b0b0b0; font-size: 15px;">فريق دعم فني متاح على مدار الساعة لمساعدتك</p>
+                    </div>
+                    <div style="padding: 30px; background: linear-gradient(135deg, rgba(0, 255, 163, 0.05), rgba(0, 212, 255, 0.05)); border-radius: 15px; border: 1px solid rgba(0, 255, 163, 0.2);">
+                        <h4 style="color: #ffffff; font-size: 20px; margin-bottom: 10px;">✓ حلول مخصصة</h4>
+                        <p style="color: #b0b0b0; font-size: 15px;">نصمم الحلول وفقًا لاحتياجات عملك الخاصة</p>
+                    </div>
+                    <div style="padding: 30px; background: linear-gradient(135deg, rgba(0, 255, 163, 0.05), rgba(0, 212, 255, 0.05)); border-radius: 15px; border: 1px solid rgba(0, 255, 163, 0.2);">
+                        <h4 style="color: #ffffff; font-size: 20px; margin-bottom: 10px;">✓ تقنية متقدمة</h4>
+                        <p style="color: #b0b0b0; font-size: 15px;">نستخدم أحدث تقنيات الذكاء الاصطناعي والأتمتة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-main">
+                <div class="footer-about">
+                    <div class="footer-logo-area">
+                        <img src="logo.png" class="footer-logo-img" alt="Logo">
+                        <span class="footer-logo-text">ELEGANT OPTIONS</span>
+                    </div>
+                    
+                    <p class="footer-text">منظومة متكاملة من الحلول التقنية المتقدمة، بالاعتماد على الذكاء الاصطناعي وواجهات واتساب الرسمي API، لتحسين أداء الشركات وتعزيز تواصلها مع العملاء.</p>
+                    
+                    <div class="social-links">
+                        <a href="tel:+96550000000" class="social-link" title="اتصال">
+                             <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        </a>
+                        
+                        <a href="https://wa.me/96550000000" class="social-link" title="واتساب">
+                            <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                        </a>
+                        
+                        <a href="#" class="social-link" title="فيسبوك">
+                            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        </a>
+                        
+                        <a href="#" class="social-link" title="X / تويتر">
+                            <svg viewBox="0 0 24 24"><path d="M4 4l11.733 16h4.267l-11.733 -16z" /><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" /></svg>
+                        </a>
+                        
+                        <a href="#" class="social-link" title="انستجرام">
+                            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>الخدمات</h3>
+                    <ul class="footer-links">
+                        <li><a href="#services">واتساب بزنس API</a></li>
+                        <li><a href="#services">وكيل الذكاء الاصطناعي</a></li>
+                        <li><a href="#services">نظام التقييمات</a></li>
+                        <li><a href="#services">الموقع الذكي</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#about">من نحن</a></li>
+                        <li><a href="#features">المميزات</a></li>
+                        <li><a href="#pricing">الباقات</a></li>
+                        <li><a href="#contact">تواصل معنا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>تواصل معنا</h3>
+                    <ul class="contact-info">
+                        <li>+965 5000 0000</li>
+                        <li>info@elegantoptions.com</li>
+                        <li>الكويت</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="copyright">© 2024 Elegant Options. جميع الحقوق محفوظة</p>
+                <ul class="footer-bottom-links">
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                    <li><a href="#">الشروط والأحكام</a></li>
+                    <li><a href="#">سياسة الاستخدام</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+    <script>
+    // 1. إخفاء شاشة التحميل (Preloader)
+    window.addEventListener('load', () => {
+        const preloader = document.querySelector('.preloader');
+        if (preloader) {
+            preloader.style.opacity = '0';
+            setTimeout(() => {
+                preloader.style.display = 'none';
+            }, 500);
+        }
+    });
+
+    // 2. Scroll Spy (تغيير اسم القسم في الهيدر أثناء التمرير) - هذا كان ناقصاً
+    const sectionNames = {
+        'home': 'الرئيسية',
+        'services': 'الخدمات',
+        'pricing': 'الباقات',
+        'features': 'المميزات',
+        'about': 'من نحن',
+        'contact': 'تواصل معنا'
+    };
+
+    const spyOptions = {
+        root: null,
+        rootMargin: '-50% 0px -50% 0px', // يراقب منتصف الشاشة
+        threshold: 0
+    };
+
+    const spyObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const id = entry.target.getAttribute('id');
+                const label = sectionNames[id];
+                const labelElement = document.getElementById('currentSection');
+                
+                if (labelElement && label) {
+                    labelElement.style.opacity = '0';
+                    setTimeout(() => {
+                        labelElement.innerText = label;
+                        labelElement.style.opacity = '1';
+                    }, 200);
+                }
+            }
+        });
+    }, spyOptions);
+
+    document.querySelectorAll('section[id]').forEach((section) => {
+        spyObserver.observe(section);
+    });
+
+    // 3. Animation on Scroll (إصلاح خطأ ReferenceError هنا)
+    // قمنا بتعريف المراقب أولاً قبل استخدامه
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -100px 0px'
+    };
+    
+    const fadeObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.animation = 'fadeInUp 0.8s ease-out forwards';
+                fadeObserver.unobserve(entry.target); // إيقاف المراقبة بعد أول ظهور
+            }
+        });
+    }, observerOptions);
+    
+    // الآن نستدعي المراقبة بعد التعريف (هذا كان سبب الخطأ عندك)
+    document.querySelectorAll('.service-card, .pricing-card, .stat-item').forEach(el => {
+        el.style.opacity = '0'; // التأكد من إخفاء العناصر لبدء الأنيميشن
+        fadeObserver.observe(el);
+    });
+
+    // 4. وظائف القائمة والتمرير (تم حذف التكرار ودمجها)
+    function toggleMenu() {
+        const navMenu = document.getElementById('navMenu');
+        const mobileToggle = document.getElementById('mobileToggle');
+        navMenu.classList.toggle('active');
+        mobileToggle.classList.toggle('active');
+    }
+
+    function closeMenu() {
+        const navMenu = document.getElementById('navMenu');
+        const mobileToggle = document.getElementById('mobileToggle');
+        navMenu.classList.remove('active');
+        mobileToggle.classList.remove('active');
+    }
+
+    function scrollToSection(id) {
+        const element = document.getElementById(id);
+        if (element) {
+            element.scrollIntoView({ behavior: 'smooth' });
+        }
+        closeMenu();
+    }
+
+    function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 5. التعامل مع روابط القائمة
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetId = link.getAttribute('href').substring(1);
+            scrollToSection(targetId);
+        });
+    });
+
+    // 6. تأثير الهيدر وزر الصعود
+    window.addEventListener('scroll', function() {
+        const header = document.getElementById('header');
+        const scrollBtn = document.getElementById('scrollToTop');
+        
+        if (window.scrollY > 50) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+
+        if (window.scrollY > 500) {
+            if(scrollBtn) scrollBtn.classList.add('visible');
+        } else {
+            if(scrollBtn) scrollBtn.classList.remove('visible');
+        }
+    });
+</script>
+</body>
+</html>

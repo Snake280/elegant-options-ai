@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Youssef M. | Portfolio</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        /* =========================================
+           1. GLOBAL VARIABLES & RESET
+           ========================================= */
+        :root {
+            --bg-main: #0f172a;       
+            --bg-card: #1e293b;       
+            --bg-input: #334155;      
+            --text-primary: #f1f5f9;  
+            --text-secondary: #94a3b8;
+            --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+            --accent-glow: 0 0 20px rgba(168, 85, 247, 0.5);
+            --verified-color: #3b82f6;
+            --danger-color: #ef4444;
+            --success-color: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: var(--bg-main); 
+            min-height: 100vh; 
+            color: var(--text-primary); 
+            padding-bottom: 0;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--bg-main); }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+        .container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 20px; 
+            width: 100%; 
+            flex: 1; 
+        }
+
+        /* =========================================
+           2. ANIMATIONS & TRANSITIONS
+           ========================================= */
+        .hover-lift {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        
+        .skill-card, .service-card, .feature-card, .testimonial-card, 
+        .project-card, .stat-card, .hero-card, .cta-section, .message-card {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .skill-card:hover, .service-card:hover, .feature-card:hover, 
+        .testimonial-card:hover, .project-card:hover, .stat-card:hover,
+        .hero-card:hover, .cta-section:hover, .message-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--accent-glow), 0 20px 40px rgba(0,0,0,0.4);
+            border-color: rgba(168, 85, 247, 0.5);
+            z-index: 2;
+        }
+
+        /* Pulse Animation */
+        @keyframes pulse-blue { 
+            0% { opacity: 0.8; transform: scale(1); } 
+            50% { opacity: 1; transform: scale(1.1); } 
+            100% { opacity: 0.8; transform: scale(1); } 
+        }
+        
+        @keyframes pulse-green { 
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); } 
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); } 
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } 
+        }
+
+        /* =========================================
+           3. HERO SECTION
+           ========================================= */
+        .hero-card {
+            background: var(--bg-card); 
+            border-radius: 30px; 
+            padding: 50px; 
+            margin-bottom: 80px; 
+            margin-top: 60px; /* Space for admin bar */
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(255,255,255,0.1);
+            display: flex; 
+            align-items: center; 
+            gap: 50px; 
+            position: relative; 
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .hero-card::before {
+            content: ''; 
+            position: absolute; 
+            top: -50%; 
+            left: -50%; 
+            width: 200%; 
+            height: 200%;
+            background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, rgba(15,23,42,0) 70%); 
+            z-index: 0; 
+            pointer-events: none;
+        }
+
+        .profile-img-container { 
+            position: relative; 
+            z-index: 1; 
+            flex-shrink: 0; 
+        }
+
+        .profile-img {
+            width: 220px; 
+            height: 220px; 
+            border-radius: 50%; 
+            object-fit: cover; 
+            border: 4px solid var(--bg-main);
+            box-shadow: var(--accent-glow), 0 0 0 8px rgba(255,255,255,0.05); 
+            background: var(--bg-input);
+            transition: transform 0.5s ease;
+        }
+
+        .hero-card:hover .profile-img { 
+            transform: scale(1.05) rotate(2deg); 
+        }
+
+        .profile-info { 
+            flex-grow: 1; 
+            z-index: 1; 
+            width: 100%; 
+        }
+        
+        .profile-header-top { 
+            display: flex; 
+            flex-wrap: wrap; 
+            align-items: center; 
+            gap: 15px; 
+            margin-bottom: 10px; 
+        }
+
+        .profile-name { 
+            font-size: 3.5em; 
+            font-weight: 800; 
+            margin: 0; 
+            line-height: 1;
+            background: var(--accent-gradient); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+        }
+
+        .verified-badge { 
+            color: var(--verified-color); 
+            font-size: 2em; 
+            margin-top: 5px;
+            filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.7)); 
+            animation: pulse-blue 2s infinite;
+        }
+
+        .time-wrapper {
+            margin-left: auto; 
+            background: rgba(15, 23, 42, 0.6); 
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 5px 12px; 
+            border-radius: 50px; 
+            display: flex; 
+            align-items: center; 
+            gap: 8px;
+            backdrop-filter: blur(5px); 
+        }
+
+        .time-dot { 
+            width: 8px; 
+            height: 8px; 
+            background: #2ecc71; 
+            border-radius: 50%; 
+            box-shadow: 0 0 8px #2ecc71; 
+            animation: blink 1.5s infinite; 
+        }
+        @keyframes blink { 50% { opacity: 0.3; } }
+
+        .time-text { 
+            font-size: 0.85em; 
+            font-weight: 600; 
+            color: #fff; 
+            font-family: monospace; 
+        }
+
+        .profile-title { 
+            font-size: 1.5em; 
+            margin-bottom: 20px; 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+            color: #fff; 
+            font-weight: 600; 
+        }
+
+        .profile-bio { 
+            color: var(--text-secondary); 
+            line-height: 1.7; 
+            max-width: 650px; 
+            margin-bottom: 25px; 
+            font-size: 1.05em; 
+        }
+
+        .social-links { 
+            display: flex; 
+            gap: 12px; 
+            flex-wrap: wrap; 
+            margin-top: 15px; 
+            align-items: center; 
+        }
+
+        .social-btn {
+            width: 50px; 
+            height: 50px; 
+            border-radius: 50%; 
+            background: var(--bg-input);
+            color: var(--text-secondary); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            text-decoration: none; 
+            font-size: 1.5em; 
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.3s;
+        }
+
+        .social-btn:hover { color: white; border-color: transparent; }
+        .whatsapp:hover { background: #25D366; box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4); }
+        .linkedin:hover { background: #0077b5; box-shadow: 0 5px 15px rgba(0, 119, 181, 0.4); }
+        .github:hover { background: #333; box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2); }
+        .email:hover { background: var(--accent-gradient); box-shadow: var(--accent-glow); }
+
+        .btn-cv {
+            display: inline-flex; 
+            align-items: center; 
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1); 
+            color: white; 
+            padding: 12px 25px; 
+            border-radius: 50px; 
+            text-decoration: none; 
+            font-weight: 600; 
+            border: 1px solid rgba(255,255,255,0.2); 
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-cv:hover { background: white; color: var(--bg-main); }
+
+        /* =========================================
+           4. SECTIONS & GRIDS
+           ========================================= */
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-title { 
+            font-size: 2.5em; 
+            font-weight: 800; 
+            display: inline-block; 
+            background: var(--accent-gradient); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+        }
+        
+        .skills-grid, .services-grid, .stats-grid, .features-grid, .projects-grid, .testimonials-grid { 
+            display: grid; 
+            gap: 30px; 
+            margin-bottom: 80px; 
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        }
+
+        @media (min-width: 992px) { 
+            .features-grid { grid-template-columns: repeat(4, 1fr); } 
+        }
+
+        /* Unified Card Styles */
+        .skill-card, .service-card, .feature-card, .testimonial-card, .project-card, .stat-card { 
+            background: var(--bg-card); 
+            border-radius: 24px; 
+            border: 1px solid rgba(255,255,255,0.05); 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Features */
+        .feature-card { padding: 30px; text-align: center; }
+        .feature-icon-box { 
+            display: flex; align-items: center; justify-content: center; 
+            width: 70px; height: 70px; border-radius: 50%; 
+            background: rgba(168, 85, 247, 0.1); 
+            margin: 0 auto 20px auto; 
+            font-size: 1.8em; color: #a855f7; 
+            transition: 0.3s;
+        }
+        .feature-card:hover .feature-icon-box { background: var(--accent-gradient); color: white; }
+
+        /* Stats */
+        .stat-card { padding: 30px; text-align: center; }
+        .stat-number { font-size: 3em; font-weight: 800; color: #a855f7; display: block; margin-bottom: 5px; }
+        .stat-label { color: var(--text-secondary); font-weight: 600; font-size: 1.1em; }
+
+        /* Skills */
+        .skill-card { padding: 30px; }
+        .tags-container { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+        .skill-pill-tag { 
+            background: rgba(99, 102, 241, 0.1); color: var(--text-primary); 
+            padding: 8px 16px; border-radius: 50px; font-size: 0.9em; 
+            border: 1px solid rgba(99, 102, 241, 0.2); transition: 0.3s;
+        }
+        .skill-pill-tag:hover { background: var(--accent-gradient); border-color: transparent; transform: translateY(-3px); }
+
+        /* Services */
+        .service-card { padding: 30px; text-align: center; }
+        .service-icon { font-size: 3em; color: #a855f7; margin-bottom: 20px; transition: 0.3s; }
+        .service-card:hover .service-icon { transform: translateY(-5px) scale(1.1); }
+
+        /* Projects */
+        .project-card { padding: 0; display: flex; flex-direction: column; overflow: hidden; }
+        .project-preview-box { 
+            width: 100%; height: 200px; background: #000; 
+            position: relative; overflow: hidden; 
+            border-bottom: 1px solid rgba(255,255,255,0.05); 
+        }
+        .mini-frame { 
+            width: 200%; height: 200%; border: none; 
+            transform: scale(0.5); transform-origin: 0 0; 
+            pointer-events: none; opacity: 0.8; background: white; 
+        }
+        .preview-overlay { 
+            position: absolute; inset: 0; background: transparent; 
+            cursor: pointer; z-index: 10; 
+        }
+        .project-content { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
+        .project-title { font-size: 1.3em; color: var(--text-primary); font-weight: 700; margin-bottom: 10px; }
+        .project-description { color: var(--text-secondary); font-size: 0.9em; line-height: 1.6; margin-bottom: 20px; flex-grow: 1; }
+        .btn-view { 
+            width: 100%; background: var(--accent-gradient); color: white; 
+            border: none; padding: 12px; border-radius: 15px; 
+            cursor: pointer; font-weight: 700; 
+            box-shadow: 0 5px 15px rgba(168, 85, 247, 0.3); transition: 0.3s;
+        }
+
+        /* Testimonials */
+        .testimonial-card { 
+            text-align: left; display: flex; flex-direction: column; 
+            padding: 30px; min-height: 250px; 
+        }
+        .quote-icon { font-size: 2em; color: #a855f7; margin-bottom: 15px; opacity: 0.8; }
+        .client-text { font-style: italic; color: var(--text-primary); line-height: 1.7; margin-bottom: 20px; flex-grow: 1; font-size: 1em; }
+        .client-info { 
+            display: flex; align-items: center; gap: 15px; 
+            border-top: 1px solid rgba(255,255,255,0.1); 
+            padding-top: 20px; margin-top: auto; 
+        }
+        .client-avatar { 
+            width: 45px; height: 45px; border-radius: 50%; 
+            background: var(--bg-input); display: flex; align-items: center; 
+            justify-content: center; font-weight: bold; color: white; 
+            border: 2px solid #a855f7; 
+        }
+
+        /* Buttons (General) */
+        .btn-seemore, .btn-see-all-projects { 
+            background: transparent; border: 1px solid #a855f7; color: #a855f7; 
+            padding: 12px 30px; border-radius: 50px; cursor: pointer; 
+            font-weight: bold; display: inline-flex; align-items: center; 
+            gap: 10px; font-size: 1em; transition: 0.3s;
+        }
+        .btn-seemore:hover, .btn-see-all-projects:hover { background: #a855f7; color: white; box-shadow: var(--accent-glow); }
+        .btn-back-home { background: #334155; color: white; padding: 10px 20px; border-radius: 10px; cursor: pointer; border: none; font-weight: bold; display: none; margin-bottom: 20px; }
+
+        /* =========================================
+           5. NEW CTA BANNER (CLEAN & CENTERED)
+           ========================================= */
+        .cta-section {
+            background: var(--accent-gradient); 
+            border-radius: 30px; 
+            padding: 80px 20px;
+            text-align: center; 
+            margin-bottom: 0px; 
+            position: relative; 
+            overflow: hidden; 
+            box-shadow: var(--accent-glow);
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center;
+        }
+        
+        .cta-section::before { 
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(0,0,0,0.3); pointer-events: none; 
+        }
+        
+        .cta-content-wrapper { 
+            position: relative; z-index: 2; width: 100%; max-width: 650px; text-align: center; 
+        }
+        
+        .cta-title { 
+            font-size: 3em; font-weight: 800; color: white; margin-bottom: 15px; 
+            text-shadow: 0 4px 10px rgba(0,0,0,0.3); 
+        }
+        
+        .cta-text { 
+            color: rgba(255,255,255,0.95); font-size: 1.2em; margin-bottom: 40px; 
+        }
+        
+        .cta-form-container { 
+            width: 100%; 
+            background: rgba(255, 255, 255, 0.1); 
+            padding: 40px; 
+            border-radius: 24px; 
+            backdrop-filter: blur(15px); 
+            border: 1px solid rgba(255,255,255,0.2); 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2); 
+        }
+        
+        .cta-form-container .form-group { margin-bottom: 20px; }
+        
+        .cta-form-container input, 
+        .cta-form-container textarea {
+            width: 100%;
+            background: rgba(0,0,0,0.2); 
+            border: 1px solid rgba(255,255,255,0.15); 
+            color: white; 
+            padding: 18px;
+            border-radius: 15px;
+            transition: all 0.3s;
+            font-size: 1em;
+            font-family: inherit;
+        }
+        
+        .cta-form-container input::placeholder, 
+        .cta-form-container textarea::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+        
+        .cta-form-container input:focus, 
+        .cta-form-container textarea:focus {
+            background: rgba(0,0,0,0.4); 
+            border-color: #fff; 
+            outline: none;
+            box-shadow: 0 0 15px rgba(255,255,255,0.1);
+        }
+        
+        .btn-cta {
+            background: white; 
+            color: #a855f7; 
+            padding: 18px 45px; 
+            border-radius: 50px;
+            font-weight: 800; 
+            font-size: 1.2em; 
+            text-decoration: none; 
+            display: inline-flex;
+            align-items: center; 
+            gap: 12px; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2); 
+            border: none; 
+            cursor: pointer;
+            width: 100%; 
+            justify-content: center;
+            transition: 0.3s;
+        }
+        
+        .btn-cta:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4); 
+            background: #f8fafc;
+        }
+
+        /* =========================================
+           6. FOOTER & UTILS
+           ========================================= */
+        .main-footer { background: #020617; padding: 40px 20px; text-align: center; border-top: 1px solid rgba(255,255,255,0.05); }
+        .footer-logo { font-size: 1.5em; font-weight: 800; color: #fff; margin-bottom: 10px; display: inline-block; }
+        .footer-text { color: var(--text-secondary); font-size: 0.9em; }
+        
+        .scroll-top { 
+            position: fixed; bottom: 30px; right: 30px; 
+            background: var(--accent-gradient); color: white; 
+            width: 50px; height: 50px; border-radius: 50%; 
+            border: none; cursor: pointer; display: none; 
+            align-items: center; justify-content: center; 
+            font-size: 1.2em; z-index: 999; 
+            box-shadow: 0 5px 15px rgba(168, 85, 247, 0.4); 
+        }
+
+        .floating-whatsapp { 
+            position: fixed; bottom: 30px; left: 30px; 
+            background: #25D366; color: white; 
+            width: 60px; height: 60px; border-radius: 50%; 
+            border: none; display: flex; align-items: center; 
+            justify-content: center; font-size: 2em; z-index: 999; 
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4); 
+            animation: pulse-green 2s infinite; text-decoration: none; 
+        }
+
+        /* =========================================
+           7. ADMIN & INBOX UI (ADVANCED)
+           ========================================= */
+        /* Admin Top Bar (Floating) */
+        .admin-top-bar {
+            position: fixed; 
+            top: 20px; 
+            right: 20px; 
+            z-index: 4000;
+            display: none; /* Hidden unless logged in */
+            gap: 12px; 
+            background: rgba(15, 23, 42, 0.85);
+            padding: 10px; 
+            border-radius: 50px; 
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.1); 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .admin-icon-btn {
+            width: 50px; height: 50px; border-radius: 50%; border: none; 
+            cursor: pointer; display: flex; align-items: center; justify-content: center; 
+            color: white; font-size: 1.3em; position: relative; transition: 0.3s;
+        }
+
+        .btn-inbox-float { background: #3b82f6; }
+        .btn-inbox-float:hover { background: #2563eb; transform: scale(1.1); }
+        
+        .btn-logout-float { background: #ef4444; }
+        .btn-logout-float:hover { background: #dc2626; transform: scale(1.1); }
+
+        /* Notification Badge */
+        .notification-badge { 
+            position: absolute; top: -2px; right: -2px; 
+            background: #ef4444; color: white; 
+            font-size: 0.75em; padding: 4px 8px; 
+            border-radius: 50px; font-weight: bold; 
+            border: 3px solid var(--bg-card); 
+            display: none; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+        .notification-badge.show { display: block; animation: pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        @keyframes pop { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+
+        /* Inbox Modal */
+        #inboxModal {
+            display: none; 
+            position: fixed; inset: 0; 
+            background: rgba(15, 23, 42, 0.95); 
+            z-index: 5000;
+            align-items: center; justify-content: center; 
+            backdrop-filter: blur(5px);
+        }
+        
+        #inboxModal.active { display: flex; }
+        
+        .inbox-content {
+            background: var(--bg-card); 
+            width: 90%; max-width: 900px; height: 85vh; 
+            border-radius: 25px; 
+            border: 1px solid rgba(255,255,255,0.1); 
+            display: flex; flex-direction: column; 
+            overflow: hidden; 
+            box-shadow: 0 50px 100px -20px rgba(0,0,0,0.8);
+        }
+        
+        .inbox-header { 
+            padding: 25px; 
+            border-bottom: 1px solid rgba(255,255,255,0.1); 
+            display: flex; justify-content: space-between; align-items: center; 
+            background: rgba(0,0,0,0.2); 
+        }
+        
+        .inbox-body { 
+            flex: 1; overflow-y: auto; padding: 25px; 
+            background: rgba(0,0,0,0.1);
+        }
+        
+        .messages-grid { display: grid; gap: 20px; grid-template-columns: 1fr; }
+        
+        .message-card { 
+            background: var(--bg-input); 
+            padding: 25px; 
+            border-radius: 16px; 
+            border-left: 5px solid #a855f7; 
+            display: flex; flex-direction: column; 
+            gap: 15px;
+            position: relative;
+        }
+
+        .msg-top-row { display: flex; justify-content: space-between; align-items: center; }
+        .msg-sender h4 { margin: 0; color: white; font-size: 1.2em; font-weight: 700; }
+        .msg-sender span { font-size: 0.95em; color: #94a3b8; }
+        .msg-time { font-size: 0.85em; color: #64748b; background: rgba(0,0,0,0.2); padding: 5px 12px; border-radius: 20px; }
+        
+        .msg-text { 
+            background: rgba(0,0,0,0.2); 
+            padding: 15px; 
+            border-radius: 12px; 
+            color: #e2e8f0; 
+            line-height: 1.6;
+            font-size: 1em;
+        }
+
+        .msg-actions { align-self: flex-end; }
+        .btn-delete-msg { 
+            background: rgba(239, 68, 68, 0.1); color: #ef4444; 
+            border: 1px solid rgba(239, 68, 68, 0.3); 
+            padding: 8px 20px; border-radius: 10px; cursor: pointer; transition: 0.3s;
+            font-weight: 600; font-size: 0.9em;
+        }
+        .btn-delete-msg:hover { background: #ef4444; color: white; }
+
+        /* Login & Modals */
+        .login-page { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: var(--bg-main); z-index: 9999; position: fixed; width: 100%; top:0; left:0; }
+        .login-box { background: var(--bg-card); padding: 50px 40px; border-radius: 30px; text-align: center; max-width: 420px; width: 90%; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1); }
+        
+        .admin-actions { display: flex; gap: 10px; margin-top: 15px; }
+        .btn-edit, .btn-secondary { background: var(--bg-input); color: var(--text-primary); border: 1px solid rgba(255,255,255,0.1); flex: 1; padding: 10px; border-radius: 12px; cursor: pointer; font-weight: 700; }
+        .btn-delete { background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); flex: 1; padding: 10px; border-radius: 12px; cursor: pointer; font-weight: 700; }
+        .btn-admin-action { background: #334155; color: white; padding: 10px 20px; border-radius: 12px; cursor: pointer; border: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+
+        .btn-primary, .btn-login { width: 100%; background: var(--accent-gradient); color: white; border: none; padding: 15px; border-radius: 15px; cursor: pointer; font-weight: 700; transition: 0.3s; font-size: 1em; }
+        .btn-login:hover, .btn-primary:hover { transform: translateY(-3px); box-shadow: var(--accent-glow); }
+
+        /* Modal Base */
+        .modal, .preview-modal { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.95); z-index: 5000; align-items: center; justify-content: center; backdrop-filter: blur(5px); }
+        .modal.active, .preview-modal.active { display: flex; }
+        .modal-content { background: var(--bg-card); padding: 40px; border-radius: 30px; width: 90%; max-width: 600px; max-height: 90vh; overflow-y: auto; border: 1px solid rgba(255,255,255,0.1); }
+        
+        .form-group input, .form-group textarea { width: 100%; padding: 15px; background: var(--bg-input); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; color: white; margin-bottom: 20px; font-family: inherit; }
+        .btn-close-preview { width: 45px; height: 45px; border-radius: 50%; background: #ef4444; color: white; border: none; cursor: pointer; position: absolute; top: 25px; right: 25px; z-index: 10; display:flex; align-items:center; justify-content:center; font-size: 1.2em; }
+        .preview-frame { width: 90%; height: 90%; background: white; border-radius: 20px; border: none; }
+        
+        div:where(.swal2-container) div:where(.swal2-popup) { background: var(--bg-card) !important; color: var(--text-primary) !important; border-radius: 20px !important; border: 1px solid rgba(255,255,255,0.1); }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-card { flex-direction: column; text-align: center; padding: 40px 20px; gap: 30px; }
+            .profile-header-top { justify-content: center; width: 100%; gap: 10px; }
+            .time-wrapper { margin: 5px auto 0 auto; width: fit-content; } 
+            .profile-title { justify-content: center; }
+            .social-links { justify-content: center; }
+        }
+        @media (max-width: 576px) {
+            .hero-card { padding: 30px 20px; border-radius: 20px; }
+            .profile-img { width: 160px; height: 160px; }
+            .profile-name { font-size: 2.3em; } 
+            .verified-badge { font-size: 1.5em; } 
+            .admin-top-bar { top: auto; bottom: 20px; right: 20px; flex-direction: column-reverse; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="notifSound" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" preload="auto"></audio>
+
+    <div id="preloader" style="position:fixed;inset:0;background:#0f172a;z-index:10000;display:flex;justify-content:center;align-items:center;transition:opacity 0.5s;">
+        <div style="width:60px;height:60px;border:5px solid #334155;border-top:5px solid #a855f7;border-radius:50%;animation:spin 1s linear infinite;"></div>
+    </div>
+    <style>@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }</style>
+
+    <div id="adminTopBar" class="admin-top-bar">
+        <button class="admin-icon-btn btn-inbox-float" onclick="openInbox()" title="Messages">
+            <i class="fas fa-inbox"></i>
+            <span id="msgBadge" class="notification-badge">0</span>
+        </button>
+        <button class="admin-icon-btn btn-logout-float" onclick="exitAdmin()" title="Logout">
+            <i class="fas fa-sign-out-alt"></i>
+        </button>
+    </div>
+
+    <div id="loginPage" class="login-page" style="display: none;">
+        <div class="login-box" data-aos="zoom-in">
+            <h2 style="font-size: 3em; margin-bottom: 10px;">🔐</h2>
+            <h3 style="margin-bottom: 30px;">Admin Access</h3>
+            <input type="email" id="emailInput" class="form-group input" style="width:100%; padding:15px; margin-bottom:20px;" placeholder="admin@example.com">
+            <input type="password" id="passwordInput" class="form-group input" style="width:100%; padding:15px; margin-bottom:20px;" placeholder="Password">
+            <button class="btn-login" onclick="login()">Login</button>
+        </div>
+    </div>
+
+    <div id="mainPage" class="container">
+        
+        <div id="heroSection" class="hero-card" data-aos="fade-up">
+            <div class="profile-img-container">
+                <img src="https://ui-avatars.com/api/?name=Youssef+M&background=334155&color=a855f7&size=250" alt="Profile" class="profile-img">
+            </div>
+            <div class="profile-info">
+                
+                <div class="profile-header-top">
+                    <h1 class="profile-name">Youssef M.</h1>
+                    <i class="fas fa-check-circle verified-badge" title="Verified Professional"></i>
+                    
+                    <div class="time-wrapper">
+                        <div class="time-dot"></div>
+                        <span id="currentTime" class="time-text">--:--</span>
+                    </div>
+                </div>
+
+                <div class="profile-title"><i class="fas fa-code"></i> Full Stack Developer</div>
+
+                <p class="profile-bio">
+                    Professional Web Developer. I build high-performance, modern websites and applications. Open for freelance opportunities and long-term collaborations.
+                </p>
+                
+                <div class="social-links">
+                    <a href="https://wa.me/+201031299969" target="_blank" class="social-btn whatsapp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://linkedin.com/" target="_blank" class="social-btn linkedin"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://github.com/" target="_blank" class="social-btn github"><i class="fab fa-github"></i></a>
+                    <a href="mailto:youssefmaher1108@gmail.com" class="social-btn email"><i class="fas fa-envelope"></i></a>
+                    
+                    <button class="btn-cv" onclick="downloadPDF()">
+                        <i class="fas fa-file-pdf"></i> Download As PDF
+                    </button>
+                </div>
+
+                <div id="adminControls" style="display: none; margin-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                        <button class="btn-admin-action" onclick="openModal()"><i class="fas fa-plus"></i> Add Project</button>
+                        <button class="btn-admin-action" onclick="openTestimonialModal()"><i class="fas fa-comment-medical"></i> Add Review</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section id="featuresSection">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Why Work With Me?</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="feature-icon-box"><i class="fas fa-bolt"></i></div>
+                    <h3 class="feature-title">Fast Delivery</h3>
+                    <p class="feature-desc">Respecting deadlines with high-quality delivery.</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon-box"><i class="fas fa-shield-alt"></i></div>
+                    <h3 class="feature-title">Secure & Reliable</h3>
+                    <p class="feature-desc">Building secure applications you can trust.</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon-box"><i class="fas fa-check-circle"></i></div>
+                    <h3 class="feature-title">Top Quality</h3>
+                    <p class="feature-desc">Pixel-perfect code and clean architecture.</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon-box"><i class="fas fa-headset"></i></div>
+                    <h3 class="feature-title">24/7 Support</h3>
+                    <p class="feature-desc">Always here to support you after delivery.</p>
+                </div>
+            </div>
+            
+            <div class="stats-grid" id="statsSection" style="margin-top: 30px;">
+                <div class="stat-card" data-aos="fade-up">
+                    <span class="stat-number" data-target="20">0</span>
+                    <span class="stat-label">Projects Completed</span>
+                </div>
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
+                    <span class="stat-number" data-target="15">0</span>
+                    <span class="stat-label">Happy Clients</span>
+                </div>
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="200">
+                    <span class="stat-number" data-target="3">0</span>
+                    <span class="stat-label">Years Experience</span>
+                </div>
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="300">
+                    <span class="stat-number" data-target="100">0</span>
+                    <span class="stat-label">Success Rate (%)</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="skillsSection" class="skills-section">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">My Skills</h2>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card" data-aos="fade-right">
+                    <h3><i class="fas fa-laptop-code"></i> Frontend Development</h3>
+                    <div class="tags-container">
+                        <span class="skill-pill-tag">HTML5 & CSS3</span>
+                        <span class="skill-pill-tag">JavaScript (ES6+)</span>
+                        <span class="skill-pill-tag">React.js</span>
+                        <span class="skill-pill-tag">Tailwind</span>
+                    </div>
+                </div>
+                <div class="skill-card" data-aos="fade-left">
+                    <h3><i class="fas fa-server"></i> Backend & Tools</h3>
+                    <div class="tags-container">
+                        <span class="skill-pill-tag">Firebase</span>
+                        <span class="skill-pill-tag">Node.js</span>
+                        <span class="skill-pill-tag">API Integration</span>
+                        <span class="skill-pill-tag">Git & GitHub</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="servicesSection" class="services-section">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">My Services</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card" data-aos="zoom-in">
+                    <i class="fas fa-layer-group service-icon"></i>
+                    <h3>Web Development</h3>
+                    <p>Modern responsive websites.</p>
+                </div>
+                <div class="service-card" data-aos="zoom-in" data-aos-delay="100">
+                    <i class="fas fa-paint-brush service-icon"></i>
+                    <h3>UI/UX Design</h3>
+                    <p>Beautiful and functional interfaces.</p>
+                </div>
+                <div class="service-card" data-aos="zoom-in" data-aos-delay="200">
+                    <i class="fas fa-rocket service-icon"></i>
+                    <h3>SEO Optimization</h3>
+                    <p>Boosting your site's visibility.</p>
+                </div>
+            </div>
+        </section>
+
+        <div id="projectsSection">
+            <div class="section-header" data-aos="fade-up" style="margin-top: 80px;">
+                <h2 id="projectsTitle" class="section-title">Latest Works</h2>
+            </div>
+            
+            <button id="btnBackHome" class="btn-back-home" onclick="backToHome()"><i class="fas fa-arrow-left"></i> Back to Home</button>
+            <div id="projectsContainer" class="projects-grid"></div>
+            <div id="emptyState" style="text-align: center; display: none; padding: 60px; color: var(--text-secondary);" data-aos="fade-in">
+                <i class="fas fa-folder-open" style="font-size: 4em; margin-bottom: 20px; opacity: 0.5;"></i>
+                <h3>No projects yet</h3>
+            </div>
+            <div id="seeAllProjectsContainer" style="text-align: center; margin-top: 40px; display: none;">
+                <button onclick="viewAllProjects()" class="btn-see-all-projects">See All Projects <i class="fas fa-th-large"></i></button>
+            </div>
+        </div>
+
+        <section id="testimonialsSection" class="testimonials-section" style="margin-top: 80px;">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Client Reviews</h2>
+            </div>
+            <div id="testimonialsContainer" class="testimonials-grid"></div>
+            <div id="seeMoreContainer" style="text-align: center; margin-top: 40px; display: none;">
+                <button onclick="showAllReviews()" class="btn-seemore">See More Reviews <i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div id="noReviews" style="text-align: center; color: #94a3b8; display: none;">No reviews yet.</div>
+        </section>
+
+    </div>
+
+    <div class="container" data-aos="zoom-in" style="margin-top: 80px; margin-bottom: 50px;">
+        <div class="cta-section">
+            <div class="cta-content-wrapper">
+                <h2 class="cta-title">Let's Work Together!</h2>
+                <p class="cta-text">
+                    Have a project in mind or just want to say hi? 
+                    Fill out the form below and I will get back to you within 24 hours.
+                </p>
+                <div class="cta-form-container">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="msgName" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="msgEmail" placeholder="Your Email Address" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="msgContent" rows="4" placeholder="How can I help you?" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-cta">
+                            Send Message <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-logo">Youssef M.</div>
+        <p class="footer-text">© 2024 All Rights Reserved. Built with ❤️ & Code.</p>
+    </footer>
+    
+    <button class="scroll-top" onclick="window.scrollTo(0,0)"><i class="fas fa-arrow-up"></i></button>
+    <a href="https://wa.me/+201031299969" target="_blank" class="floating-whatsapp"><i class="fab fa-whatsapp"></i></a>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h2 id="modalTitle" style="margin-bottom: 25px;">Add Project</h2>
+            <form id="projectForm">
+                <div class="form-group"><label>Title</label><input type="text" id="projectTitle" required></div>
+                <div class="form-group"><label>Description</label><textarea id="projectDescription" required rows="3"></textarea></div>
+                <div class="form-group"><label>Technologies</label><input type="text" id="projectTags" placeholder="React, Node.js"></div>
+                <div class="form-group"><label>Code</label><textarea id="projectCode" rows="6" style="font-family: monospace;" placeholder="HTML Code"></textarea></div>
+                <input type="hidden" id="editProjectId">
+                <div style="display: flex; gap: 15px; margin-top: 30px;">
+                    <button type="submit" class="btn-primary">Save</button>
+                    <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="testimonialModal" class="modal">
+        <div class="modal-content">
+            <h2 style="margin-bottom: 25px;">Add Client Review</h2>
+            <form id="testimonialForm">
+                <div class="form-group"><label>Client Name</label><input type="text" id="clientName" required></div>
+                <div class="form-group"><label>Position / Company</label><input type="text" id="clientRole" placeholder="CEO, Company X"></div>
+                <div class="form-group"><label>Review</label><textarea id="clientReview" required rows="3"></textarea></div>
+                <div style="display: flex; gap: 15px; margin-top: 30px;">
+                    <button type="submit" class="btn-primary">Add Review</button>
+                    <button type="button" class="btn-secondary" onclick="closeTestimonialModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="previewModal" class="preview-modal">
+        <button class="btn-close-preview" onclick="closePreview()"><i class="fas fa-times"></i></button>
+        <iframe id="previewFrame" class="preview-frame"></iframe>
+    </div>
+
+    <div id="inboxModal">
+        <div class="inbox-content">
+            <div class="inbox-header">
+                <h2 style="color:white; margin:0;"><i class="fas fa-envelope"></i> Inbox</h2>
+                <div style="display:flex; gap:15px; align-items:center;">
+                    <button onclick="requestNotificationPermission()" style="background:none; border:none; color:#3b82f6; cursor:pointer; text-decoration:underline; font-size:0.9em;">Enable Desktop Alerts</button>
+                    <button onclick="closeInbox()" style="background:#ef4444; border:none; color:white; width:35px; height:35px; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center;"><i class="fas fa-times"></i></button>
+                </div>
+            </div>
+            <div id="inboxBody" class="inbox-body">
+                <div id="messagesGrid" class="messages-grid">
+                    </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Init Animation
+        AOS.init({ once: true, offset: 50, duration: 800 });
+        const Toast = Swal.mixin({
+            toast: true, position: 'bottom-end', showConfirmButton: false, timer: 3000,
+            timerProgressBar: true, background: '#1e293b', color: '#fff'
+        });
+
+        // Preloader
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('preloader');
+            loader.style.opacity = '0';
+            setTimeout(() => loader.style.display = 'none', 500);
+        });
+
+        // Stats & Scroll Top
+        const statsSection = document.getElementById('statsSection');
+        let animated = false;
+        
+        window.addEventListener('scroll', () => {
+            if(!animated && window.scrollY + window.innerHeight > statsSection.offsetTop) {
+                const counters = document.querySelectorAll('.stat-number');
+                counters.forEach(counter => {
+                    const target = +counter.getAttribute('data-target');
+                    const inc = target / 50;
+                    const updateCount = () => {
+                        const count = +counter.innerText;
+                        if(count < target) {
+                            counter.innerText = Math.ceil(count + inc);
+                            setTimeout(updateCount, 40);
+                        } else {
+                            counter.innerText = target + "+";
+                        }
+                    };
+                    updateCount();
+                });
+                animated = true;
+            }
+            const btn = document.querySelector('.scroll-top');
+            if(window.scrollY > 300) btn.style.display = 'flex';
+            else btn.style.display = 'none';
+        });
+
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('currentTime').textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }) + " Local Time";
+        }
+        setInterval(updateTime, 1000); updateTime();
+
+        // PDF Generation
+        function downloadPDF() {
+            const element = document.getElementById('mainPage');
+            const controls = document.getElementById('adminControls');
+            const topBar = document.getElementById('adminTopBar');
+            if(controls) controls.style.display = 'none';
+            if(topBar) topBar.style.display = 'none';
+            
+            const opt = {
+                margin: 0, filename: 'My_Portfolio.pdf', image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, backgroundColor: '#0f172a' },
+                jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+            };
+            
+            Swal.fire({ title: 'Generating PDF...', didOpen: () => Swal.showLoading(), background: '#1e293b', color: '#fff' });
+            
+            html2pdf().set(opt).from(element).save().then(() => {
+                if(isAdmin) { controls.style.display = 'block'; topBar.style.display = 'flex'; }
+                Swal.close(); Toast.fire({ icon: 'success', title: 'PDF Downloaded!' });
+            });
+        }
+
+        // --- FIREBASE CONFIG ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyCC2xVstZJKK7lbXn8TPmvQ2lM2pGzwYXU",
+            authDomain: "maher-portfolio1.firebaseapp.com",
+            projectId: "maher-portfolio1",
+            storageBucket: "maher-portfolio1.firebasestorage.app",
+            messagingSenderId: "30782863832",
+            appId: "1:30782863832:web:c315ef8f73269ea8245aad",
+            measurementId: "G-DR41YM5NZ0"
+        };
+        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        const auth = firebase.auth();
+        
+        let isAdmin = false; 
+        let editingProjectId = null; 
+        let allProjects = []; 
+        let allReviews = [];
+
+        // Auth Functions
+        function login() {
+            const email = document.getElementById('emailInput').value;
+            const password = document.getElementById('passwordInput').value;
+            auth.signInWithEmailAndPassword(email, password)
+                .then(() => { isAdmin = true; showPortfolio(true); Toast.fire({ icon: 'success', title: 'Welcome Admin!' }); })
+                .catch((error) => Swal.fire({ icon: 'error', title: 'Login Failed', text: error.message, background: '#1e293b', color: '#fff' }));
+        }
+
+        function checkAdminAccess() {
+            const urlParams = new URLSearchParams(window.location.search);
+            auth.onAuthStateChanged((user) => {
+                if (user) {
+                    isAdmin = true;
+                    if (urlParams.get('admin') === 'true') showPortfolio(true); else showPortfolio(false);
+                } else {
+                    isAdmin = false;
+                    if (urlParams.get('admin') === 'true') {
+                        document.getElementById('loginPage').style.display = 'flex';
+                        document.getElementById('mainPage').style.display = 'none';
+                    } else { showPortfolio(false); }
+                }
+                loadProjects(); loadTestimonials();
+                if(isAdmin) loadMessages(); // Only load messages if admin
+            });
+        }
+
+        function showPortfolio(adminMode) {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('mainPage').style.display = 'block';
+            document.getElementById('adminControls').style.display = (adminMode && isAdmin) ? 'block' : 'none';
+            document.getElementById('adminTopBar').style.display = (adminMode && isAdmin) ? 'flex' : 'none';
+            AOS.refresh();
+        }
+
+        function exitAdmin() { auth.signOut().then(() => window.location.href = window.location.pathname); }
+
+        // --- PROJECTS LOGIC ---
+        function loadProjects() {
+            db.collection("projects").orderBy("createdAt", "desc").onSnapshot(snapshot => {
+                allProjects = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                renderProjects(4);
+            });
+        }
+        function renderProjects(limit) {
+            const container = document.getElementById('projectsContainer');
+            const emptyState = document.getElementById('emptyState');
+            const seeAllBtn = document.getElementById('seeAllProjectsContainer');
+            if (allProjects.length === 0) { container.style.display = 'none'; emptyState.style.display = 'block'; seeAllBtn.style.display = 'none'; return; }
+            container.style.display = 'grid'; emptyState.style.display = 'none';
+            const projectsToShow = limit ? allProjects.slice(0, limit) : allProjects;
+            seeAllBtn.style.display = (limit && allProjects.length > limit) ? 'block' : 'none';
+            container.innerHTML = projectsToShow.map((p, index) => {
+                const blob = new Blob([p.code], { type: 'text/html' });
+                const previewUrl = URL.createObjectURL(blob);
+                return `
+                <div class="project-card" data-aos="fade-up" data-aos-delay="${index * 100}">
+                    <div class="project-preview-box"><iframe src="${previewUrl}" class="mini-frame" scrolling="no"></iframe><div class="preview-overlay" onclick="viewProject('${p.id}')"></div></div>
+                    <div class="project-content">
+                        <h3 class="project-title">${p.title}</h3>
+                        <p class="project-description">${p.description}</p>
+                        <div class="project-tags">${(p.tags || []).map(t => `<span class="tag">${t}</span>`).join('')}</div>
+                        <button class="btn-view" onclick="viewProject('${p.id}')">View Details <i class="fas fa-arrow-right"></i></button>
+                        ${isAdmin ? `<div class="admin-actions"><button class="btn-edit" onclick="editProject('${p.id}')"><i class="fas fa-pen"></i></button><button class="btn-delete" onclick="deleteProject('${p.id}')"><i class="fas fa-trash"></i></button></div>` : ''}
+                    </div>
+                </div>`;
+            }).join('');
+        }
+        function viewAllProjects() {
+            document.getElementById('heroSection').style.display = 'none'; document.getElementById('featuresSection').style.display = 'none'; document.getElementById('skillsSection').style.display = 'none'; document.getElementById('servicesSection').style.display = 'none'; document.getElementById('testimonialsSection').style.display = 'none';
+            document.getElementById('projectsTitle').textContent = "All Projects Archive"; document.getElementById('btnBackHome').style.display = 'inline-block';
+            renderProjects(null); window.scrollTo(0,0);
+        }
+        function backToHome() {
+            document.getElementById('heroSection').style.display = 'flex'; document.getElementById('featuresSection').style.display = 'block'; document.getElementById('skillsSection').style.display = 'block'; document.getElementById('servicesSection').style.display = 'block'; document.getElementById('testimonialsSection').style.display = 'block';
+            document.getElementById('projectsTitle').textContent = "Latest Works"; document.getElementById('btnBackHome').style.display = 'none';
+            renderProjects(4); document.getElementById('projectsSection').scrollIntoView();
+        }
+
+        // --- TESTIMONIALS LOGIC ---
+        function loadTestimonials() {
+            db.collection("testimonials").orderBy("createdAt", "desc").onSnapshot(snapshot => {
+                allReviews = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                renderReviews(4);
+            });
+        }
+        function renderReviews(limit) {
+            const container = document.getElementById('testimonialsContainer');
+            const noReviews = document.getElementById('noReviews');
+            const seeMoreBtn = document.getElementById('seeMoreContainer');
+            if (allReviews.length === 0) { container.style.display = 'none'; noReviews.style.display = 'block'; seeMoreBtn.style.display = 'none'; return; }
+            container.style.display = 'grid'; noReviews.style.display = 'none';
+            const reviewsToShow = limit ? allReviews.slice(0, limit) : allReviews;
+            container.innerHTML = reviewsToShow.map((r, index) => `
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="${index * 100}">
+                    <i class="fas fa-quote-left quote-icon"></i><p class="client-text">"${r.review}"</p>
+                    <div class="client-info"><div class="client-avatar">${r.name.charAt(0)}</div><div class="client-name"><h4>${r.name}</h4><span>${r.role}</span></div><div class="stars">★★★★★</div></div>
+                    ${isAdmin ? `<button onclick="deleteTestimonial('${r.id}')" style="margin-top:15px; color:#ef4444; background:none; border:none; cursor:pointer; font-size:0.8em; text-align:right;">Delete Review</button>` : ''}
+                </div>`).join('');
+            seeMoreBtn.style.display = (limit && allReviews.length > limit) ? 'block' : 'none';
+        }
+        function showAllReviews() { renderReviews(null); }
+
+        // --- INBOX SYSTEM (INTERNAL & NOTIFICATIONS) ---
+        let firstLoad = true;
+        function loadMessages() {
+            db.collection("messages").orderBy("createdAt", "desc").onSnapshot(snapshot => {
+                const msgs = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                const badge = document.getElementById('msgBadge');
+                const container = document.getElementById('messagesGrid');
+                
+                // Update Badge
+                if(msgs.length > 0) {
+                    badge.innerText = msgs.length;
+                    badge.classList.add('show');
+                } else {
+                    badge.classList.remove('show');
+                }
+
+                // Render Messages
+                if(msgs.length === 0) {
+                    container.innerHTML = '<div style="color:#94a3b8; text-align:center; padding:20px;">No messages yet.</div>';
+                } else {
+                    container.innerHTML = msgs.map(m => {
+                        const date = m.createdAt ? new Date(m.createdAt.toDate()).toLocaleString() : 'Just now';
+                        return `
+                        <div class="message-card">
+                            <div class="msg-top-row">
+                                <div class="msg-sender">
+                                    <h4>${m.name}</h4>
+                                    <span>${m.email}</span>
+                                </div>
+                                <div class="msg-time">${date}</div>
+                            </div>
+                            <div class="msg-text">${m.message}</div>
+                            <div class="msg-actions">
+                                <button class="btn-delete-msg" onclick="deleteMessage('${m.id}')"><i class="fas fa-trash"></i> Delete Message</button>
+                            </div>
+                        </div>`;
+                    }).join('');
+                }
+
+                // Notifications Logic
+                snapshot.docChanges().forEach(change => {
+                    if (change.type === "added" && !firstLoad) {
+                        playNotificationSound();
+                        showBrowserNotification(change.doc.data().name);
+                        Toast.fire({ icon: 'info', title: 'New Message from ' + change.doc.data().name });
+                    }
+                });
+                firstLoad = false;
+            });
+        }
+
+        function openInbox() { document.getElementById('inboxModal').classList.add('active'); }
+        function closeInbox() { document.getElementById('inboxModal').classList.remove('active'); }
+
+        function deleteMessage(id) {
+            if(confirm('Delete this message permanently?')) {
+                db.collection("messages").doc(id).delete();
+            }
+        }
+
+        function playNotificationSound() {
+            const audio = document.getElementById("notifSound");
+            audio.play().catch(e => console.log("Audio play failed (user interaction needed first):", e));
+        }
+
+        function requestNotificationPermission() {
+            if (!("Notification" in window)) {
+                alert("This browser does not support desktop notification");
+            } else if (Notification.permission === "granted") {
+                Toast.fire({icon:'success', title:'Notifications already enabled'});
+            } else if (Notification.permission !== "denied") {
+                Notification.requestPermission().then(function (permission) {
+                    if (permission === "granted") {
+                        Toast.fire({icon:'success', title:'Notifications Enabled!'});
+                    }
+                });
+            }
+        }
+
+        function showBrowserNotification(name) {
+            if (Notification.permission === "granted") {
+                new Notification("New Portfolio Message", {
+                    body: "You received a new message from " + name,
+                    icon: "https://cdn-icons-png.flaticon.com/512/2058/2058148.png"
+                });
+            }
+        }
+
+        // --- SUBMIT CONTACT FORM (Internal DB) ---
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = document.querySelector('.btn-cta'); const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...'; btn.disabled = true;
+
+            const data = {
+                name: document.getElementById('msgName').value,
+                email: document.getElementById('msgEmail').value,
+                message: document.getElementById('msgContent').value,
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            };
+
+            db.collection("messages").add(data).then(() => {
+                Swal.fire({ icon: 'success', title: 'Message Sent!', text: 'I will get back to you soon.', background: '#1e293b', color: '#fff' });
+                document.getElementById('contactForm').reset();
+            }).catch((error) => {
+                Swal.fire({ icon: 'error', title: 'Oops...', text: error.message, background: '#1e293b', color: '#fff' });
+            }).finally(() => {
+                btn.innerHTML = originalText; btn.disabled = false;
+            });
+        });
+
+        // --- CRUD OPERATIONS ---
+        document.getElementById('projectForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const data = {
+                title: document.getElementById('projectTitle').value,
+                description: document.getElementById('projectDescription').value,
+                tags: document.getElementById('projectTags').value.split(',').map(t=>t.trim()).filter(t=>t),
+                code: document.getElementById('projectCode').value,
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            };
+            const promise = editingProjectId ? db.collection("projects").doc(editingProjectId).update(data) : db.collection("projects").add(data);
+            promise.then(() => { closeModal(); Toast.fire({ icon: 'success', title: editingProjectId ? 'Updated!' : 'Added!' }); }).catch(err => Swal.fire('Error', err.message, 'error'));
+        });
+
+        function deleteProject(id) {
+            Swal.fire({ title: 'Delete Project?', icon: 'warning', showCancelButton: true, confirmButtonColor: '#ef4444', cancelButtonColor: '#334155', background: '#1e293b', color: '#fff' })
+            .then((result) => { if (result.isConfirmed) { db.collection("projects").doc(id).delete(); Toast.fire({ icon: 'success', title: 'Deleted' }); } });
+        }
+
+        document.getElementById('testimonialForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            db.collection("testimonials").add({
+                name: document.getElementById('clientName').value,
+                role: document.getElementById('clientRole').value,
+                review: document.getElementById('clientReview').value,
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            }).then(() => { closeTestimonialModal(); Toast.fire({ icon: 'success', title: 'Review Added!' }); });
+        });
+
+        function deleteTestimonial(id) { if(confirm("Delete this review?")) db.collection("testimonials").doc(id).delete(); }
+
+        // --- HELPERS ---
+        function viewProject(id) { const p = allProjects.find(x => x.id === id); document.getElementById('previewFrame').src = URL.createObjectURL(new Blob([p.code], {type:'text/html'})); document.getElementById('previewModal').classList.add('active'); }
+        function editProject(id) { const p = allProjects.find(x => x.id === id); editingProjectId = id; document.getElementById('modalTitle').textContent = 'Edit Project'; document.getElementById('projectTitle').value = p.title; document.getElementById('projectDescription').value = p.description; document.getElementById('projectTags').value = p.tags.join(', '); document.getElementById('projectCode').value = p.code; document.getElementById('modal').classList.add('active'); }
+        function openModal() { editingProjectId = null; document.getElementById('modalTitle').textContent = 'New Project'; document.getElementById('projectForm').reset(); document.getElementById('modal').classList.add('active'); }
+        function closeModal() { document.getElementById('modal').classList.remove('active'); }
+        function openTestimonialModal() { document.getElementById('testimonialForm').reset(); document.getElementById('testimonialModal').classList.add('active'); }
+        function closeTestimonialModal() { document.getElementById('testimonialModal').classList.remove('active'); }
+        function closePreview() { document.getElementById('previewModal').classList.remove('active'); }
+        document.getElementById('passwordInput').addEventListener('keypress', (e) => { if (e.key === 'Enter') login(); });
+        
+        // Start
+        checkAdminAccess();
+    </script>
+</body>
+</html>

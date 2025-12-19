@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elegant Options - حلول الذكاء الاصطناعي المتقدمة</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* --- 1. Preloader (شاشة التحميل) --- */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a0a0a;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        
+        .loader-content {
+            font-size: 60px;
+            animation: pulse-loader 1.5s infinite ease-in-out;
+        }
+
+        @keyframes pulse-loader {
+            0% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 1; filter: drop-shadow(0 0 15px #00ffa3); }
+            100% { transform: scale(1); opacity: 0.5; }
+        }
+        
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+        }
+        
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 255, 163, 0.1) 0%, transparent 70%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
+            50% { transform: translate(-50%, -50%) scale(1.5); opacity: 0.6; }
+        }
+        
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 255, 163, 0.05);
+            transition: all 0.3s;
+        }
+        
+        header.scrolled {
+            padding: 15px 5%;
+            background: rgba(10, 10, 10, 0.95);
+            box-shadow: 0 5px 30px rgba(0, 255, 163, 0.1);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative; /* ضروري لتوسيط اسم القسم في الموبايل */
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #00ffa3, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+        }
+
+        /* أيقونة اللوجو للموبايل */
+        .logo-icon {
+            font-size: 24px;
+            display: none;
+            cursor: pointer;
+            filter: drop-shadow(0 0 10px rgba(0, 255, 163, 0.5));
+            z-index: 1002;
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            list-style: none;
+        }
+        
+        .nav-menu a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #00ffa3, #00d4ff);
+            transition: width 0.3s;
+        }
+        
+        .nav-menu a:hover {
+            color: #00ffa3;
+        }
+        
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+        
+        .cta-button {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #00ffa3, #00d4ff);
+            border: none;
+            border-radius: 30px;
+            color: #0a0a0a;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0, 255, 163, 0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 255, 163, 0.5);
+        }
+        
+        /* اسم القسم الحالي (مخفي في الديسكتوب) */
+        .current-section { display: none; }
+
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            padding: 10px;
+            z-index: 1002;
+        }
+        
+        .mobile-menu-toggle span {
+            width: 30px;
+            height: 3px;
+            background: #00ffa3;
+            border-radius: 3px;
+            transition: all 0.3s;
+        }
+        
+        .mobile-menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+        
+        .mobile-menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .mobile-menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 5% 50px;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 1400px;
+            width: 100%;
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero h1 {
+            font-size: 72px;
+            font-weight: 900;
+            margin-bottom: 30px;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #ffffff, #00ffa3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+        
+        .hero p {
+            font-size: 24px;
+            color: #b0b0b0;
+            margin-bottom: 50px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+        
+        .primary-btn {
+            padding: 18px 45px;
+            background: linear-gradient(135deg, #00ffa3, #00d4ff);
+            border: none;
+            border-radius: 50px;
+            color: #0a0a0a;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 40px rgba(0, 255, 163, 0.4);
+        }
+        
+        .primary-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0, 255, 163, 0.6);
+        }
+        
+        .secondary-btn {
+            padding: 18px 45px;
+            background: transparent;
+            border: 2px solid #00ffa3;
+            border-radius: 50px;
+            color: #00ffa3;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .secondary-btn:hover {
+            background: rgba(0, 255, 163, 0.1);
+            transform: translateY(-5px);
+        }
+        
+        /* Stats Section */
+        .stats {
+            padding: 80px 5%;
+            background: rgba(0, 255, 163, 0.05);
+            backdrop-filter: blur(10px);
+        }
+        
+        .stats-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 20px;
+            border: 1px solid rgba(0, 255, 163, 0.1);
+            transition: all 0.3s;
+        }
+        
+        /* إعادة تفعيل الأنيميشن عند الهوفر */
+        .stat-item:hover {
+            transform: translateY(-10px);
+            background: rgba(0, 255, 163, 0.05);
+            border-color: rgba(0, 255, 163, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 255, 163, 0.1);
+        }
+        
+        .stat-number {
+            font-size: 48px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #00ffa3, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 18px;
+            color: #b0b0b0;
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 100px 5%;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 56px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff, #00ffa3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            font-size: 20px;
+            color: #b0b0b0;
+            margin-bottom: 80px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .services-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        .service-card {
+            background: linear-gradient(135deg, rgba(0, 255, 163, 0.05), rgba(0, 212, 255, 0.05));
+            border-radius: 30px;
+            padding: 50px;
+            border: 1px solid rgba(0, 255, 163, 0.2);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* إعادة تفعيل الأنيميشن عند الهوفر */
+        .service-card:hover {
+            transform: translateY(-15px);
+            border-color: rgba(0, 255, 163, 0.5);
+            box-shadow: 0 20px 60px rgba(0, 255, 163, 0.3);
+        }
+        
+        .service-icon {
+            font-size: 56px;
+            margin-bottom: 25px;
+            display: block;
+        }
+        
+        .service-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #00ffa3;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .service-desc {
+            font-size: 16px;
+            color: #b0b0b0;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .service-features {
+            list-style: none;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .service-features li {
+            padding: 10px 0;
+            color: #d0d0d0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 15px;
+        }
+        
+        .service-features li:before {
+            content: "✓";
+            color: #00ffa3;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        /* Pricing Section */
+        .pricing {
+            padding: 100px 5%;
+            background: rgba(0, 255, 163, 0.02);
+        }
+        
+        .pricing-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+        
+        .pricing-card {
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.8), rgba(26, 26, 46, 0.8));
+            border-radius: 30px;
+            padding: 50px;
+            border: 2px solid rgba(0, 255, 163, 0.1);
+            transition: all 0.4s;
+            text-align: center;
+        }
+        
+        .pricing-card.featured {
+            border-color: #00ffa3;
+            transform: scale(1.05);
+            box-shadow: 0 20px 60px rgba(0, 255, 163, 0.3);
+        }
+        
+        /* إعادة تفعيل الأنيميشن عند الهوفر */
+        .pricing-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: #00ffa3;
+            box-shadow: 0 15px 40px rgba(0, 255, 163, 0.2);
+        }
+        
+        .plan-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #00ffa3;
+        }
+        
+        .plan-price {
+            font-size: 56px;
+            font-weight: 900;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #00ffa3, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .plan-period {
+            font-size: 16px;
+            color: #b0b0b0;
+            margin-bottom: 30px;
+        }
+        
+        .plan-features {
+            list-style: none;
+            margin-bottom: 40px;
+            text-align: right;
+        }
+        
+        .plan-features li {
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: #d0d0d0;
+        }
+        
+        .plan-features li:before {
+            content: "✓";
+            color: #00ffa3;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .plan-button {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #00ffa3, #00d4ff);
+            border: none;
+            border-radius: 50px;
+            color: #0a0a0a;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .plan-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(0, 255, 163, 0.5);
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 120px 5%;
+            background: linear-gradient(135deg, rgba(0, 255, 163, 0.1), rgba(0, 212, 255, 0.1));
+            text-align: center;
+        }
+        
+        .cta-section h2 {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #ffffff, #00ffa3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .cta-section p {
+            font-size: 22px;
+            color: #b0b0b0;
+            margin-bottom: 50px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Footer */
+        footer {
+            padding: 80px 5% 30px;
+            background: linear-gradient(135deg, #0a0a0a 0%, #16213e 100%);
+            border-top: 1px solid rgba(0, 255, 163, 0.2);
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .footer-main {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .footer-about {
+            max-width: 400px;
+        }
+        
+        .footer-logo {
+            font-size: 32px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #00ffa3, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+        
+        .footer-text {
+            color: #b0b0b0;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-link {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(0, 255, 163, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #00ffa3;
+            text-decoration: none;
+            font-size: 20px;
+            transition: all 0.3s;
+            border: 1px solid rgba(0, 255, 163, 0.2);
+        }
+        
+        .social-link:hover {
+            background: #00ffa3;
+            color: #0a0a0a;
+            transform: translateY(-5px);
+        }
+        
+        .footer-section h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #00ffa3;
+            margin-bottom: 25px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        
+        .footer-links a:hover {
+            color: #00ffa3;
+            transform: translateX(-5px);
+        }
+        
+        .contact-info {
+            list-style: none;
+        }
+        
+        .contact-info li {
+            margin-bottom: 15px;
+            color: #b0b0b0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .contact-info li::before {
+            content: "→";
+            color: #00ffa3;
+            font-weight: bold;
+        }
+        
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 30px;
+        }
+        
+        .copyright {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .footer-bottom-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        
+        .footer-bottom-links a {
+            color: #b0b0b0;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        
+        .footer-bottom-links a:hover {
+            color: #00ffa3;
+        }
+
+        /* --- الأزرار العائمة (متطابقة الألوان) --- */
+        
+        /* 1. زر الصعود للأعلى */
+        .scroll-to-top {
+            position: fixed; bottom: 30px; left: 30px;
+            width: 50px; height: 50px;
+            /* التدرج اللوني */
+            background: linear-gradient(135deg, #00ffa3, #00d4ff);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; opacity: 0; visibility: hidden;
+            transition: all 0.3s; z-index: 999;
+            box-shadow: 0 5px 20px rgba(0, 255, 163, 0.4);
+        }
+        .scroll-to-top.visible { opacity: 1; visibility: visible; }
+        .scroll-to-top::before { 
+            content: "↑"; 
+            font-size: 24px; 
+            color: #0a0a0a; /* لون السهم أسود */
+            font-weight: bold; 
+        }
+        .scroll-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 255, 163, 0.6);
+        }
+
+        /* 2. زر الواتساب (بنفس الستايل) */
+        .whatsapp-float {
+            position: fixed; bottom: 30px; right: 30px;
+            width: 60px; height: 60px;
+            /* نفس التدرج اللوني */
+            background: linear-gradient(135deg, #00ffa3, #00d4ff);
+            /* أيقونة سوداء */
+            color: #0a0a0a; 
+            border-radius: 50px; text-align: center; font-size: 30px;
+            /* ظل نيون */
+            box-shadow: 0 4px 15px rgba(0, 255, 163, 0.4);
+            z-index: 1000;
+            display: flex; align-items: center; justify-content: center;
+            text-decoration: none; transition: all 0.3s ease;
+            animation: wa-pulse 2s infinite;
+        }
+        .whatsapp-float:hover { 
+            transform: scale(1.1); 
+        }
+        
+        @keyframes wa-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 255, 163, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(0, 255, 163, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 255, 163, 0); }
+        }
+        
+        /* Responsive */
+        @media (min-width: 769px) {
+            .logo { display: block; }
+            .logo-icon { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 15px 5%; }
+            .nav-container { height: 40px; }
+
+            .logo { display: none; }
+            .logo-icon { display: block; }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .section-title {
+                font-size: 36px;
+            }
+            
+            .services-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+            
+            /* تنسيق القائمة الاحترافية للموبايل */
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100vh;
+                background: rgba(10, 10, 10, 0.98);
+                backdrop-filter: blur(25px);
+                -webkit-backdrop-filter: blur(25px);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                padding: 40px;
+                gap: 30px;
+                transition: right 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+                border-left: 1px solid rgba(0, 255, 163, 0.1);
+                z-index: 1000;
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .nav-menu a {
+                font-size: 20px;
+                padding: 10px;
+                text-align: center;
+                width: 100%;
+                border-bottom: 1px solid rgba(255,255,255,0.05);
+            }
+            
+            .mobile-menu-toggle {
+                display: flex;
+            }
+
+            .cta-button { display: none; }
+            
+            .footer-main {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .footer-bottom-links {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            /* توسيط اسم القسم في المنتصف تماماً */
+            .current-section { 
+                display: block; 
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%, -50%);
+                margin: 0;
+                width: max-content;
+                z-index: 1001;
+                background: rgba(0, 255, 163, 0.08);
+                border: 1px solid rgba(0, 255, 163, 0.2);
+                padding: 5px 20px;
+                border-radius: 20px;
+                font-size: 13px;
+                letter-spacing: 0.5px;
+                font-weight: 700;
+                color: #00ffa3;
+                box-shadow: 0 0 15px rgba(0, 255, 163, 0.1);
+                transition: opacity 0.3s ease;
+            }
+
+            /* تعديل الأزرار العائمة للموبايل */
+            .whatsapp-float { width: 50px; height: 50px; bottom: 20px; right: 20px; font-size: 24px; }
+            .scroll-to-top { bottom: 20px; left: 20px; width: 45px; height: 45px; }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="preloader">
+        <div class="loader-content">💎</div>
+    </div>
+
+    <div class="bg-animation"></div>
+    
+    <header id="header">
+        <div class="nav-container">
+            <div class="logo">ELEGANT OPTIONS</div>
+            <div class="logo-icon">💎</div>
+            
+            <div class="current-section" id="currentSection">الرئيسية</div>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" onclick="closeMenu()">الرئيسية</a></li>
+                <li><a href="#services" onclick="closeMenu()">الخدمات</a></li>
+                <li><a href="#pricing" onclick="closeMenu()">الباقات</a></li>
+                <li><a href="#features" onclick="closeMenu()">المميزات</a></li>
+                <li><a href="#about" onclick="closeMenu()">من نحن</a></li>
+                <li><a href="#contact" onclick="closeMenu()">تواصل معنا</a></li>
+            </ul>
+            <button class="cta-button" onclick="scrollToSection('contact')">ابدأ الآن</button>
+            <div class="mobile-menu-toggle" id="mobileToggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+    
+    <div class="scroll-to-top" id="scrollToTop" onclick="scrollToTop()"></div>
+    <a href="https://wa.me/96550000000" class="whatsapp-float" target="_blank">
+        <span>💬</span>
+    </a>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>حلول الذكاء الاصطناعي<br>لمضاعفة مبيعاتك</h1>
+            <p>منظومة متكاملة من الحلول التقنية المتقدمة تمكّن شركتك من زيادة الكفاءة التشغيلية وتعزيز الحضور الرقمي</p>
+            <div class="hero-buttons">
+                <button class="primary-btn" onclick="scrollToSection('pricing')">اطلع على الباقات</button>
+                <button class="secondary-btn" onclick="scrollToSection('services')">تعرّف على الخدمات</button>
+            </div>
+        </div>
+    </section>
+    
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-number">+85%</div>
+                <div class="stat-label">معدل فتح الرسائل</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">60%</div>
+                <div class="stat-label">تخفيض التكاليف</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">خدمة العملاء</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">أتمتة كاملة</div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="services" id="services">
+        <h2 class="section-title">خدماتنا المتميزة</h2>
+        <p class="section-subtitle">حلول متكاملة تجمع بين الذكاء الاصطناعي والأتمتة لتحقيق نتائج استثنائية</p>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <span class="service-icon">💬</span>
+                <h3 class="service-title">واتساب بزنس API</h3>
+                <p class="service-desc">النظام الرسمي للشركات الذي يمكّنك من التواصل المباشر مع العملاء بطريقة آمنة ومعتمدة</p>
+                <ul class="service-features">
+                    <li>حملات تسويقية بمعدل فتح يتجاوز 85%</li>
+                    <li>تخصيص الرسائل حسب سلوك العميل</li>
+                    <li>أتمتة كاملة للحملات</li>
+                    <li>تخفيض التكاليف بنسبة 60%</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <span class="service-icon">🤖</span>
+                <h3 class="service-title">وكيل الذكاء الاصطناعي</h3>
+                <p class="service-desc">موظف ذكي يعمل 24/7 قادر على الرد على آلاف العملاء في اللحظة نفسها</p>
+                <ul class="service-features">
+                    <li>ردود فورية ذكية على مدار الساعة</li>
+                    <li>فهم عميق للأسئلة والسياق</li>
+                    <li>تحويل تلقائي للفريق البشري عند الحاجة</li>
+                    <li>دعم لغات متعددة</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <span class="service-icon">⭐</span>
+                <h3 class="service-title">نظام التقييمات الذكي</h3>
+                <p class="service-desc">حل ذكي لزيادة التقييمات الإيجابية وتحسين سمعتك الرقمية</p>
+                <ul class="service-features">
+                    <li>إرسال طلبات تقييم تلقائية</li>
+                    <li>رد ذكي على التقييمات بالـ AI</li>
+                    <li>لوحة تحكم مركزية</li>
+                    <li>تحسين ظهورك على Google</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <span class="service-icon">🌐</span>
+                <h3 class="service-title">الموقع الإلكتروني الذكي</h3>
+                <p class="service-desc">دمج موقعك مع الذكاء الاصطناعي لتحويله إلى منصة بيع مؤتمتة بالكامل</p>
+                <ul class="service-features">
+                    <li>شات AI متقدم داخل الموقع</li>
+                    <li>نظام حجز مواعيد متصل</li>
+                    <li>صفحات هبوط عالية التحويل</li>
+                    <li>تكامل شامل مع جميع الأنظمة</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <section class="pricing" id="pricing">
+        <h2 class="section-title">باقات مصممة لنجاحك</h2>
+        <p class="section-subtitle">اختر الباقة المناسبة لاحتياجات عملك وابدأ رحلة التحول الرقمي</p>
+        
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <div class="plan-name">الباقة الأساسية</div>
+                <div class="plan-price">49 د.ك</div>
+                <div class="plan-period">شهرياً</div>
+                <ul class="plan-features">
+                    <li>واتساب API أساسية</li>
+                    <li>إدارة CRM</li>
+                    <li>حملات تسويقية</li>
+                    <li>صندوق موحد للعملاء</li>
+                    <li>1000 رسالة مجانية</li>
+                </ul>
+                <button class="plan-button" onclick="scrollToSection('contact')">ابدأ الآن</button>
+            </div>
+            
+            <div class="pricing-card featured">
+                <div class="plan-name">الباقة الاحترافية</div>
+                <div class="plan-price">90 د.ك</div>
+                <div class="plan-period">شهرياً</div>
+                <ul class="plan-features">
+                    <li>جميع خدمات الباقة الأساسية</li>
+                    <li>وكيل ذكاء اصطناعي AI Agent</li>
+                    <li>أتمتة تسويق متقدمة</li>
+                    <li>نظام التقييمات الذكي</li>
+                    <li>2000 رسالة تسويقية</li>
+                </ul>
+                <button class="plan-button" onclick="scrollToSection('contact')">الأكثر طلباً</button>
+            </div>
+            
+            <div class="pricing-card">
+                <div class="plan-name">الباقة المتقدمة</div>
+                <div class="plan-price">120 د.ك</div>
+                <div class="plan-period">شهرياً</div>
+                <ul class="plan-features">
+                    <li>جميع خدمات الباقة الاحترافية</li>
+                    <li>AI Agent لحجز المواعيد</li>
+                    <li>نظام حجوزات كامل</li>
+                    <li>دمج بالموقع الإلكتروني</li>
+                    <li>3000 رسالة تسويقية</li>
+                </ul>
+                <button class="plan-button" onclick="scrollToSection('contact')">ابدأ الآن</button>
+            </div>
+        </div>
+    </section>
+    
+    <section class="cta-section" id="contact">
+        <h2>جاهز لتحويل عملك؟</h2>
+        <p>انضم إلى مئات الشركات التي ضاعفت مبيعاتها باستخدام حلولنا الذكية</p>
+        <button class="primary-btn" onclick="window.open('https://wa.me/96550000000', '_blank')">تواصل معنا الآن</button>
+    </section>
+    
+    <section class="features-section" id="features" style="padding: 100px 5%; background: linear-gradient(135deg, rgba(10, 10, 10, 0.9), rgba(22, 33, 62, 0.9));">
+        <div style="max-width: 1400px; margin: 0 auto;">
+            <h2 class="section-title">لماذا Elegant Options؟</h2>
+            <p class="section-subtitle">نساعد الشركات على تحقيق نمو استثنائي من خلال حلول تقنية متقدمة</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 60px;">
+                <div style="padding: 40px; background: rgba(0, 255, 163, 0.05); border-radius: 20px; border: 1px solid rgba(0, 255, 163, 0.2); transition: all 0.3s;" onmouseover="this.style.transform='translateY(-10px)'; this.style.borderColor='rgba(0, 255, 163, 0.5)'" onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='rgba(0, 255, 163, 0.2)'">
+                    <div style="font-size: 48px; margin-bottom: 20px;">📈</div>
+                    <h3 style="color: #00ffa3; font-size: 22px; margin-bottom: 15px; font-weight: 700;">رفع المبيعات</h3>
+                    <p style="color: #b0b0b0; line-height: 1.8;">أدوات ذكية تزيد التحويلات وتستهدف العملاء بدقة عالية</p>
+                </div>
+                
+                <div style="padding: 40px; background: rgba(0, 255, 163, 0.05); border-radius: 20px; border: 1px solid rgba(0, 255, 163, 0.2); transition: all 0.3s;" onmouseover="this.style.transform='translateY(-10px)'; this.style.borderColor='rgba(0, 255, 163, 0.5)'" onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='rgba(0, 255, 163, 0.2)'">
+                    <div style="font-size: 48px; margin-bottom: 20px;">⚡</div>
+                    <h3 style="color: #00ffa3; font-size: 22px; margin-bottom: 15px; font-weight: 700;">خدمة فورية</h3>
+                    <p style="color: #b0b0b0; line-height: 1.8;">أنظمة ردود فورية وذكاء اصطناعي يفهم احتياجات العميل</p>
+                </div>
+                
+                <div style="padding: 40px; background: rgba(0, 255, 163, 0.05); border-radius: 20px; border: 1px solid rgba(0, 255, 163, 0.2); transition: all 0.3s;" onmouseover="this.style.transform='translateY(-10px)'; this.style.borderColor='rgba(0, 255, 163, 0.5)'" onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='rgba(0, 255, 163, 0.2)'">
+                    <div style="font-size: 48px; margin-bottom: 20px;">🤖</div>
+                    <h3 style="color: #00ffa3; font-size: 22px; margin-bottom: 15px; font-weight: 700;">أتمتة ذكية</h3>
+                    <p style="color: #b0b0b0; line-height: 1.8;">تقليل الوقت والجهد والتدخل البشري في العمليات</p>
+                </div>
+                
+                <div style="padding: 40px; background: rgba(0, 255, 163, 0.05); border-radius: 20px; border: 1px solid rgba(0, 255, 163, 0.2); transition: all 0.3s;" onmouseover="this.style.transform='translateY(-10px)'; this.style.borderColor='rgba(0, 255, 163, 0.5)'" onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='rgba(0, 255, 163, 0.2)'">
+                    <div style="font-size: 48px; margin-bottom: 20px;">💰</div>
+                    <h3 style="color: #00ffa3; font-size: 22px; margin-bottom: 15px; font-weight: 700;">توفير التكاليف</h3>
+                    <p style="color: #b0b0b0; line-height: 1.8;">تقليل التكاليف التشغيلية بنسبة تصل إلى 60%</p>
+                </div>
+                
+                <div style="padding: 40px; background: rgba(0, 255, 163, 0.05); border-radius: 20px; border: 1px solid rgba(0, 255, 163, 0.2); transition: all 0.3s;" onmouseover="this.style.transform='translateY(-10px)'; this.style.borderColor='rgba(0, 255, 163, 0.5)'" onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='rgba(0, 255, 163, 0.2)'">
+                    <div style="font-size: 48px; margin-bottom: 20px;">🎯</div>
+                    <h3 style="color: #00ffa3; font-size: 22px; margin-bottom: 15px; font-weight: 700;">دقة عالية</h3>
+                    <p style="color: #b0b0b0; line-height: 1.8;">استهداف دقيق للعملاء وتحليلات متقدمة للأداء</p>
+                </div>
+                
+                <div style="padding: 40px; background: rgba(0, 255, 163, 0.05); border-radius: 20px; border: 1px solid rgba(0, 255, 163, 0.2); transition: all 0.3s;" onmouseover="this.style.transform='translateY(-10px)'; this.style.borderColor='rgba(0, 255, 163, 0.5)'" onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='rgba(0, 255, 163, 0.2)'">
+                    <div style="font-size: 48px; margin-bottom: 20px;">🌟</div>
+                    <h3 style="color: #00ffa3; font-size: 22px; margin-bottom: 15px; font-weight: 700;">سمعة رقمية</h3>
+                    <p style="color: #b0b0b0; line-height: 1.8;">بناء سمعة قوية عبر إدارة التقييمات ورفع نقاط الظهور</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 80px; padding: 60px; background: linear-gradient(135deg, rgba(0, 255, 163, 0.1), rgba(0, 212, 255, 0.1)); border-radius: 30px; border: 1px solid rgba(0, 255, 163, 0.3); text-align: center;">
+                <h3 style="font-size: 36px; font-weight: 900; margin-bottom: 30px; background: linear-gradient(135deg, #ffffff, #00ffa3); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">التكامل الشامل</h3>
+                <p style="font-size: 20px; color: #b0b0b0; margin-bottom: 40px; max-width: 900px; margin-left: auto; margin-right: auto;">جميع أنظمتنا تعمل بتكامل تام مع بعضها لتوفير تجربة سلسة وموحدة لك ولعملائك</p>
+                
+                <div style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-top: 40px;">
+                    <div style="text-align: center;">
+                        <div style="width: 80px; height: 80px; border-radius: 50%; background: rgba(0, 255, 163, 0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-size: 36px; border: 2px solid #00ffa3;">💬</div>
+                        <p style="color: #00ffa3; font-weight: 700;">واتساب</p>
+                    </div>
+                    <div style="color: #00ffa3; font-size: 32px; display: flex; align-items: center;">→</div>
+                    <div style="text-align: center;">
+                        <div style="width: 80px; height: 80px; border-radius: 50%; background: rgba(0, 255, 163, 0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-size: 36px; border: 2px solid #00ffa3;">🤖</div>
+                        <p style="color: #00ffa3; font-weight: 700;">الذكاء الاصطناعي</p>
+                    </div>
+                    <div style="color: #00ffa3; font-size: 32px; display: flex; align-items: center;">→</div>
+                    <div style="text-align: center;">
+                        <div style="width: 80px; height: 80px; border-radius: 50%; background: rgba(0, 255, 163, 0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-size: 36px; border: 2px solid #00ffa3;">📊</div>
+                        <p style="color: #00ffa3; font-weight: 700;">CRM</p>
+                    </div>
+                    <div style="color: #00ffa3; font-size: 32px; display: flex; align-items: center;">→</div>
+                    <div style="text-align: center;">
+                        <div style="width: 80px; height: 80px; border-radius: 50%; background: rgba(0, 255, 163, 0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-size: 36px; border: 2px solid #00ffa3;">🌐</div>
+                        <p style="color: #00ffa3; font-weight: 700;">موقعك</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="about-section" id="about" style="padding: 100px 5%; background: rgba(0, 255, 163, 0.02);">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title">من نحن</h2>
+            <p class="section-subtitle">Elegant Options ليست مجرد شركة تسويق، بل منظومة متكاملة من حلول الذكاء الاصطناعي والاتصالات المتقدمة</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; margin-top: 60px;">
+                <div style="padding: 50px; background: rgba(0, 255, 163, 0.05); border-radius: 20px; border: 1px solid rgba(0, 255, 163, 0.2); text-align: center; transition: all 0.3s;" onmouseover="this.style.transform='translateY(-10px)'; this.style.borderColor='rgba(0, 255, 163, 0.5)'" onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='rgba(0, 255, 163, 0.2)'">
+                    <div style="font-size: 56px; margin-bottom: 20px;">🎯</div>
+                    <h3 style="color: #00ffa3; font-size: 26px; margin-bottom: 20px; font-weight: 700;">رؤيتنا</h3>
+                    <p style="color: #b0b0b0; line-height: 1.8; font-size: 17px;">تمكين الشركات من تحقيق نمو أسرع ونتائج أكثر استدامة من خلال التكنولوجيا الذكية والحلول المبتكرة التي تواكب تطورات السوق</p>
+                </div>
+                <div style="padding: 50px; background: rgba(0, 255, 163, 0.05); border-radius: 20px; border: 1px solid rgba(0, 255, 163, 0.2); text-align: center; transition: all 0.3s;" onmouseover="this.style.transform='translateY(-10px)'; this.style.borderColor='rgba(0, 255, 163, 0.5)'" onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='rgba(0, 255, 163, 0.2)'">
+                    <div style="font-size: 56px; margin-bottom: 20px;">🚀</div>
+                    <h3 style="color: #00ffa3; font-size: 26px; margin-bottom: 20px; font-weight: 700;">مهمتنا</h3>
+                    <p style="color: #b0b0b0; line-height: 1.8; font-size: 17px;">توفير حلول متكاملة تعتمد على الذكاء الاصطناعي لتحسين جودة التواصل مع العملاء ورفع الكفاءة التشغيلية للشركات</p>
+                </div>
+                <div style="padding: 50px; background: rgba(0, 255, 163, 0.05); border-radius: 20px; border: 1px solid rgba(0, 255, 163, 0.2); text-align: center; transition: all 0.3s;" onmouseover="this.style.transform='translateY(-10px)'; this.style.borderColor='rgba(0, 255, 163, 0.5)'" onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='rgba(0, 255, 163, 0.2)'">
+                    <div style="font-size: 56px; margin-bottom: 20px;">💎</div>
+                    <h3 style="color: #00ffa3; font-size: 26px; margin-bottom: 20px; font-weight: 700;">قيمنا</h3>
+                    <p style="color: #b0b0b0; line-height: 1.8; font-size: 17px;">الابتكار المستمر، الجودة العالية، والاحترافية في كل ما نقدمه لعملائنا مع الالتزام بأعلى معايير الخدمة</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 80px; text-align: center;">
+                <h3 style="font-size: 32px; font-weight: 900; margin-bottom: 40px; color: #00ffa3;">ما يميزنا</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;">
+                    <div style="padding: 30px; background: linear-gradient(135deg, rgba(0, 255, 163, 0.05), rgba(0, 212, 255, 0.05)); border-radius: 15px; border: 1px solid rgba(0, 255, 163, 0.2);">
+                        <h4 style="color: #ffffff; font-size: 20px; margin-bottom: 10px;">✓ خبرة متخصصة</h4>
+                        <p style="color: #b0b0b0; font-size: 15px;">فريق محترف متخصص في الذكاء الاصطناعي والتسويق الرقمي</p>
+                    </div>
+                    <div style="padding: 30px; background: linear-gradient(135deg, rgba(0, 255, 163, 0.05), rgba(0, 212, 255, 0.05)); border-radius: 15px; border: 1px solid rgba(0, 255, 163, 0.2);">
+                        <h4 style="color: #ffffff; font-size: 20px; margin-bottom: 10px;">✓ دعم مستمر</h4>
+                        <p style="color: #b0b0b0; font-size: 15px;">فريق دعم فني متاح على مدار الساعة لمساعدتك</p>
+                    </div>
+                    <div style="padding: 30px; background: linear-gradient(135deg, rgba(0, 255, 163, 0.05), rgba(0, 212, 255, 0.05)); border-radius: 15px; border: 1px solid rgba(0, 255, 163, 0.2);">
+                        <h4 style="color: #ffffff; font-size: 20px; margin-bottom: 10px;">✓ حلول مخصصة</h4>
+                        <p style="color: #b0b0b0; font-size: 15px;">نصمم الحلول وفقًا لاحتياجات عملك الخاصة</p>
+                    </div>
+                    <div style="padding: 30px; background: linear-gradient(135deg, rgba(0, 255, 163, 0.05), rgba(0, 212, 255, 0.05)); border-radius: 15px; border: 1px solid rgba(0, 255, 163, 0.2);">
+                        <h4 style="color: #ffffff; font-size: 20px; margin-bottom: 10px;">✓ تقنية متقدمة</h4>
+                        <p style="color: #b0b0b0; font-size: 15px;">نستخدم أحدث تقنيات الذكاء الاصطناعي والأتمتة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-main">
+                <div class="footer-about">
+                    <div class="footer-logo">ELEGANT OPTIONS</div>
+                    <p class="footer-text">منظومة متكاملة من الحلول التقنية المتقدمة، بالاعتماد على الذكاء الاصطناعي وواجهات واتساب الرسمي API، لتحسين أداء الشركات وتعزيز تواصلها مع العملاء.</p>
+                    <div class="social-links">
+                        <a href="#contact" class="social-link">📱</a>
+                        <a href="#contact" class="social-link">📧</a>
+                        <a href="#home" class="social-link">🌐</a>
+                        <a href="#contact" class="social-link">💬</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>الخدمات</h3>
+                    <ul class="footer-links">
+                        <li><a href="#services">واتساب بزنس API</a></li>
+                        <li><a href="#services">وكيل الذكاء الاصطناعي</a></li>
+                        <li><a href="#services">نظام التقييمات</a></li>
+                        <li><a href="#services">الموقع الذكي</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#about">من نحن</a></li>
+                        <li><a href="#features">المميزات</a></li>
+                        <li><a href="#pricing">الباقات</a></li>
+                        <li><a href="#contact">تواصل معنا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>تواصل معنا</h3>
+                    <ul class="contact-info">
+                        <li>+965 5000 0000</li>
+                        <li>info@elegantoptions.com</li>
+                        <li>الكويت</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="copyright">© 2024 Elegant Options. جميع الحقوق محفوظة</p>
+                <ul class="footer-bottom-links">
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                    <li><a href="#">الشروط والأحكام</a></li>
+                    <li><a href="#">سياسة الاستخدام</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // 1. إخفاء شاشة التحميل (Preloader)
+        window.addEventListener('load', () => {
+            const preloader = document.querySelector('.preloader');
+            preloader.style.opacity = '0';
+            setTimeout(() => {
+                preloader.style.display = 'none';
+            }, 500);
+        });
+
+        // 2. Scroll Spy (تحديث اسم القسم في الهيدر)
+        const sectionsObj = {
+            'home': 'الرئيسية',
+            'services': 'الخدمات',
+            'pricing': 'الباقات',
+            'features': 'المميزات',
+            'about': 'من نحن',
+            'contact': 'تواصل معنا'
+        };
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '-50% 0px -50% 0px', // يراقب منتصف الشاشة بدقة
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    const label = sectionsObj[id];
+                    const labelElement = document.getElementById('currentSection');
+                    
+                    // تغيير النص بتأثير بسيط
+                    if (labelElement && label) {
+                        labelElement.style.opacity = '0';
+                        setTimeout(() => {
+                            labelElement.innerText = label;
+                            labelElement.style.opacity = '1';
+                        }, 200);
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // تشغيل المراقب على جميع الأقسام
+        document.querySelectorAll('section[id]').forEach((section) => {
+            observer.observe(section);
+        });
+        
+        // Scroll effect for header
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Toggle mobile menu
+        function toggleMenu() {
+            const navMenu = document.getElementById('navMenu');
+            const mobileToggle = document.getElementById('mobileToggle');
+            navMenu.classList.toggle('active');
+            mobileToggle.classList.toggle('active');
+        }
+        
+        // Close mobile menu
+        function closeMenu() {
+            const navMenu = document.getElementById('navMenu');
+            const mobileToggle = document.getElementById('mobileToggle');
+            navMenu.classList.remove('active');
+            mobileToggle.classList.remove('active');
+        }
+        
+        // Smooth scroll function
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+            closeMenu();
+        }
+
+        // Scroll To Top Logic
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // إظهار زر الصعود للأعلى
+        window.addEventListener('scroll', function() {
+            const scrollBtn = document.getElementById('scrollToTop');
+            if (window.scrollY > 500) {
+                scrollBtn.classList.add('visible');
+            } else {
+                scrollBtn.classList.remove('visible');
+            }
+        });
+        
+        // Handle menu links with smooth scroll
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href').substring(1);
+                scrollToSection(targetId);
+            });
+        });
+        
+        // Animate elements on scroll (Fade In Up)
+        const fadeInUpObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease-out forwards';
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -100px 0px' });
+        
+        document.querySelectorAll('.service-card, .pricing-card, .stat-item').forEach(el => {
+            // تفعيل الأنيميشن عند الظهور
+             fadeInUpObserver.observe(el);
+        });
+    </script>
+</body>
+</html>
